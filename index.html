@@ -1,181 +1,172 @@
-quiz:Phần Mềm Ôn Tập Toán & Tiếng Việt Tiểu Học:phan_mem_on_tap.html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Học Tập Vui Vẻ - Ôn Tập Cùng Cô</title>
+    <title>Phần Mềm Ôn Tập Toán & Tiếng Việt</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-    <script src="https://unpkg.com/lucide-react"></script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+    <!-- Thư viện icon -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
-        body { font-family: 'Quicksand', sans-serif; background-color: #f0f9ff; }
-        .glass-card { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border-radius: 20px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
-        .gradient-btn { background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%); transition: transform 0.2s; }
-        .gradient-btn:hover { transform: scale(1.05); }
-        .option-card { cursor: pointer; transition: all 0.2s; border: 2px solid transparent; }
-        .option-card:hover { border-color: #3b82f6; background-color: #eff6ff; }
-        .correct { background-color: #dcfce7 !important; border-color: #22c55e !important; }
-        .wrong { background-color: #fee2e2 !important; border-color: #ef4444 !important; }
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+        body { font-family: 'Nunito', sans-serif; background-color: #f0f9ff; color: #334155; }
+        .glass-card { background: rgba(255, 255, 255, 0.95); border-radius: 24px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); border: 2px solid #e2e8f0; }
+        .option-card { cursor: pointer; transition: all 0.2s; border: 2px solid #e2e8f0; border-radius: 16px; }
+        .option-card:hover { border-color: #3b82f6; background-color: #eff6ff; transform: translateY(-2px); }
+        .selected { border-color: #3b82f6 !important; background-color: #eff6ff !important; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2); }
+        .btn-primary { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white; transition: all 0.3s; }
+        .btn-primary:hover { transform: scale(1.02); box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3); }
+        .correct-ans { border-color: #22c55e !important; background-color: #dcfce7 !important; }
+        .wrong-ans { border-color: #ef4444 !important; background-color: #fee2e2 !important; }
     </style>
 </head>
 <body>
     <div id="root"></div>
 
     <script type="text/babel">
-        const { useState, useEffect } = React;
-        const { 
-            BookOpen, Brain, Star, CheckCircle2, XCircle, 
-            ChevronRight, RotateCcw, Award, Lightbulb, MessageCircle 
-        } = lucide;
+        const { useState } = React;
 
         const quizData = [
             {
-                id: 1,
-                title: "Đề số 1: Phép tính & Số học cơ bản",
+                id: 1, title: "Đề 1: Số học cơ bản & Dãy số",
                 questions: [
-                    {
-                        type: "multiple",
-                        q: "Làm tròn số 42 637 đến hàng nghìn ta được số nào?",
-                        options: ["42 000", "42 600", "43 000", "43 600"],
-                        correct: 2,
-                        explanation: "Khi làm tròn đến hàng nghìn, ta xét chữ số hàng trăm. Chữ số hàng trăm là 6 (>= 5) nên ta cộng thêm 1 vào hàng nghìn và thay các số sau bằng 0. Vậy 42 637 làm tròn thành 43 000.",
-                        tag: "Làm tròn số"
-                    },
-                    {
-                        type: "input",
-                        q: "Tính kết quả: 13 902 + 6 732",
-                        correct: "20634",
-                        explanation: "Thực hiện cộng từ phải sang trái: 2+2=4, 0+3=3, 9+7=16 viết 6 nhớ 1, 3+6=9 nhớ 1 là 10 viết 0 nhớ 1, 1 nhớ 1 là 2. Kết quả 20 634.",
-                        tag: "Tính toán"
-                    },
-                    {
-                        type: "multiple",
-                        q: "Khối lập phương có bao nhiêu đỉnh?",
-                        options: ["6 đỉnh", "8 đỉnh", "10 đỉnh", "12 đỉnh"],
-                        correct: 1,
-                        explanation: "Kiến thức hình học: Khối lập phương có 6 mặt, 8 đỉnh và 12 cạnh.",
-                        tag: "Hình học"
-                    },
-                    {
-                        type: "input",
-                        q: "Bác Hồ sinh năm 1890. Năm đó thuộc thế kỷ thứ mấy? (Gợi ý: Dùng chữ số La Mã)",
-                        correct: "XIX",
-                        explanation: "Năm 1890 thuộc thế kỷ 19. Trong chữ số La Mã, 10 là X, 9 là IX. Vậy thế kỷ 19 là XIX.",
-                        tag: "Thế kỷ"
-                    }
+                    { type: "multiple", q: "Làm tròn số 42 637 đến hàng nghìn ta được số:", options: ["42 000", "42 600", "43 000", "43 600"], correct: 2, explanation: "Chữ số hàng trăm là 6 (lớn hơn 5) nên ta cộng thêm 1 vào hàng nghìn (2 thành 3) và chuyển các số phía sau thành 0. Kết quả là 43 000.", tag: "Làm tròn số" },
+                    { type: "input", q: "Thửa ruộng thứ nhất thu hoạch được 2 451 kg thóc, thửa ruộng thứ hai thu được gấp 3 thửa ruộng thứ nhất. Tính số thóc thửa ruộng thứ hai (nhập số kg)?", correct: "7353", explanation: "Gấp 3 lần nghĩa là làm phép nhân. Ta có: 2 451 x 3 = 7353 (kg).", tag: "Toán có lời văn" },
+                    { type: "multiple", q: "Nhận định nào sau đây KHÔNG đúng về khối lập phương?", options: ["Có tất cả 8 đỉnh", "Có tất cả 8 mặt", "Có tất cả các cạnh bằng nhau", "Có tất cả 12 cạnh"], correct: 1, explanation: "Khối lập phương chỉ có 6 mặt thôi con nhé (ví dụ như con xúc xắc có 6 mặt đó). Các nhận định 8 đỉnh, 12 cạnh bằng nhau đều đúng.", tag: "Hình học" }
                 ]
             },
             {
-                id: 2,
-                title: "Đề số 2: Hình học & Diện tích",
+                id: 2, title: "Đề 2: Tiếng Việt - Từ loại",
                 questions: [
-                    {
-                        type: "input",
-                        q: "Một mảnh vườn HCN có chiều dài 18m, chiều rộng kém chiều dài 9m. Tính diện tích mảnh vườn (m2)?",
-                        correct: "162",
-                        explanation: "Bước 1: Tìm chiều rộng = 18 - 9 = 9(m). Bước 2: Diện tích = Dài x Rộng = 18 x 9 = 162 (m2).",
-                        tag: "Hình học"
-                    },
-                    {
-                        type: "multiple",
-                        q: "Trong hũ có 3 kẹo đỏ, 2 kẹo xanh. Lấy ngẫu nhiên 2 cái. Sự kiện nào KHÔNG THỂ xảy ra?",
-                        options: ["Lấy được 2 kẹo đỏ", "Lấy được 2 kẹo xanh", "Lấy được kẹo vàng", "Lấy được 1 đỏ 1 xanh"],
-                        correct: 2,
-                        explanation: "Vì trong hũ chỉ có kẹo đỏ và xanh, không có kẹo vàng nên việc lấy được kẹo vàng là không thể.",
-                        tag: "Xác suất"
-                    }
+                    { type: "multiple", q: "Trong câu 'Loài tre đâu chịu mọc cong / Chưa lên đã nhọn như chông lạ thường', từ 'nhọn' thuộc từ loại nào?", options: ["Danh từ", "Động từ", "Tính từ", "Đại từ"], correct: 2, explanation: "Từ 'nhọn' chỉ đặc điểm (hình dáng) của măng tre, do đó nó là Tính từ.", tag: "Tính từ" },
+                    { type: "input", q: "Tìm một từ TRÁI NGHĨA với từ 'cộc' (trong câu: Có manh áo cộc tre nhường cho con):", correct: "dài", explanation: "'Cộc' (hay ngắn) trái nghĩa với 'dài' (ví dụ: áo cộc tay trái nghĩa với áo dài tay).", tag: "Từ trái nghĩa" },
+                    { type: "multiple", q: "Bác Hồ sinh năm 1890, thuộc thế kỉ 19. Chữ số La Mã thể hiện thế kỉ 19 là:", options: ["XVIIII", "XIV", "XIX", "XXI"], correct: 2, explanation: "X = 10, IX = 9. Ghép lại XIX = 19.", tag: "Số La Mã" }
                 ]
             },
             {
-                id: 3,
-                title: "Đề số 3: Tiếng Việt & Từ loại",
+                id: 3, title: "Đề 3: Phép tính & Diện tích",
                 questions: [
-                    {
-                        type: "multiple",
-                        q: "Trong câu 'Mùa đông đến, cả gia đình én bay đi tránh rét', từ nào là động từ?",
-                        options: ["Mùa đông", "Gia đình", "Bay", "Én"],
-                        correct: 2,
-                        explanation: "Động từ là những từ chỉ hoạt động, trạng thái. Ở đây 'bay' là hoạt động của gia đình én.",
-                        tag: "Từ loại"
-                    },
-                    {
-                        type: "input",
-                        q: "Tìm từ trái nghĩa với từ 'Cố gắng'?",
-                        correct: "Lười biếng",
-                        explanation: "Cố gắng nghĩa là nỗ lực làm việc, trái ngược với nó là lười biếng, bỏ cuộc.",
-                        tag: "Từ vựng"
-                    }
+                    { type: "input", q: "Tính kết quả phép tính: 5632 x 6 = ?", correct: "33792", explanation: "Thực hiện nhân từ phải qua trái: 6x2=12 viết 2 nhớ 1; 6x3=18 nhớ 1 là 19 viết 9 nhớ 1; 6x6=36 nhớ 1 là 37 viết 7 nhớ 3; 6x5=30 nhớ 3 là 33. Kết quả 33792.", tag: "Phép nhân" },
+                    { type: "multiple", q: "Khu đất hình chữ nhật có chiều rộng 9m và bằng nửa chiều dài. Chiều dài là bao nhiêu?", options: ["4,5m", "11m", "18m", "81m"], correct: 2, explanation: "Chiều rộng bằng một nửa chiều dài, nên chiều dài gấp đôi chiều rộng. Chiều dài = 9 x 2 = 18m.", tag: "Hình học" },
+                    { type: "input", q: "Một phép chia có số chia là 7, số dư là 5. Muốn phép chia đó trở thành phép chia hết và thương tăng thêm 2 đơn vị thì phải thêm vào số bị chia bao nhiêu đơn vị?", correct: "9", explanation: "Để phép chia hết và thương tăng 1 đơn vị, ta cần thêm: 7 - 5 = 2 đơn vị. Để thương tăng thêm 2 đơn vị, ta cộng thêm 1 lần số chia nữa: 2 + 7 = 9 đơn vị.", tag: "Phép chia có dư" }
+                ]
+            },
+            {
+                id: 4, title: "Đề 4: Đọc hiểu văn bản",
+                questions: [
+                    { type: "multiple", q: "Vì sao Én Con lo lắng và sợ hãi khi phải bay qua sông? (Đọc hiểu: Hãy tin vào chính mình)", options: ["Sợ có con vật lạ tấn công", "Sợ bị chóng mặt và rơi xuống sông", "Sợ bão lớn", "Sợ quái vật"], correct: 1, explanation: "Theo bài đọc, Én Con sợ nhìn dòng sông nước chảy xiết sẽ bị chóng mặt và rơi xuống mất.", tag: "Đọc hiểu" },
+                    { type: "multiple", q: "Chiếc lá bố đưa cho Én con có thực sự thần kì không?", options: ["Có, nó giúp Én không bị rơi", "Không, nó làm từ phép thuật của tiên", "Không, đó chỉ là chiếc lá bình thường", "Có, nó là bùa hộ mệnh"], correct: 2, explanation: "Bố Én nói: 'Không phải chiếc lá thần kì đâu con ạ. Đó chỉ là chiếc lá bình thường. Cái chính là con đã vững tin và rất cố gắng'.", tag: "Đọc hiểu" },
+                    { type: "multiple", q: "Từ cùng nghĩa với 'cố gắng' là:", options: ["Lười biếng", "Nỗ lực", "Chán nản", "Bỏ cuộc"], correct: 1, explanation: "Cố gắng, nỗ lực, phấn đấu là các từ đồng nghĩa chỉ sự quyết tâm làm một việc gì đó.", tag: "Từ đồng nghĩa" }
+                ]
+            },
+            {
+                id: 5, title: "Đề 5: Biểu thức & Số lượng",
+                questions: [
+                    { type: "input", q: "Tuấn viết cụm từ QUÊ HƯƠNG thành dãy. Cụm từ QUÊ HƯƠNG có mấy chữ cái?", correct: "8", explanation: "Đếm các chữ cái: Q-U-Ê-H-Ư-Ơ-N-G gồm 8 chữ cái (Lưu ý dấu cách không tính là chữ cái).", tag: "Toán suy luận" },
+                    { type: "input", q: "Tính giá trị biểu thức: B = (9082 - 8207) x 45", correct: "39375", explanation: "Thực hiện trong ngoặc trước: 9082 - 8207 = 875. Sau đó nhân: 875 x 45 = 39375.", tag: "Tính giá trị biểu thức" }
+                ]
+            },
+            {
+                id: 6, title: "Đề 6: Thống kê & Xác suất",
+                questions: [
+                    { type: "multiple", q: "Trong hũ có 5 cái kẹo: 3 đỏ, 2 xanh. Lấy bất kì 2 cái. Sự kiện nào CÓ THỂ xảy ra?", options: ["Chắc chắn lấy 2 kẹo đỏ", "Chắc chắn lấy 2 kẹo xanh", "Có thể lấy được 2 kẹo đỏ hoặc 2 kẹo xanh", "Không thể lấy được kẹo đỏ"], correct: 2, explanation: "Vì có cả đỏ và xanh nên ta 'có thể' lấy được đỏ, hoặc 'có thể' lấy được xanh. Không có gì là 'chắc chắn' lấy được riêng 1 màu.", tag: "Xác suất" },
+                    { type: "input", q: "Bảng nhiệt độ: Hà Nội 38 độ, Sa Pa 20 độ, Cà Mau 30 độ. Nhiệt độ ở Sa Pa thấp hơn Hà Nội bao nhiêu độ?", correct: "18", explanation: "Lấy nhiệt độ Hà Nội trừ Sa Pa: 38 - 20 = 18 độ.", tag: "Thống kê biểu đồ" }
+                ]
+            },
+            {
+                id: 7, title: "Đề 7: Trung bình cộng",
+                questions: [
+                    { type: "input", q: "Tìm số trung bình cộng của 3 số: 3012, 987 và 1035", correct: "1678", explanation: "Muốn tìm trung bình cộng, ta tính tổng rồi chia cho số các số hạng. (3012 + 987 + 1035) : 3 = 5034 : 3 = 1678.", tag: "Trung bình cộng" },
+                    { type: "input", q: "Hai số có trung bình cộng bằng 178. Biết số thứ hai là 100. Tìm số thứ nhất.", correct: "256", explanation: "Tổng của 2 số là: 178 x 2 = 356. Số thứ nhất là: 356 - 100 = 256.", tag: "Trung bình cộng" }
+                ]
+            },
+            {
+                id: 8, title: "Đề 8: Đọc hiểu & Câu khiến",
+                questions: [
+                    { type: "multiple", q: "Trong câu chuyện Bồ Nông có hiếu, Bồ Nông ngậm cua cá vào miệng để làm gì?", options: ["Để ăn dần", "Để phần mẹ", "Để mang bán", "Để giấu các con vật khác"], correct: 1, explanation: "Chú Bồ Nông dùng miệng làm túi đựng thức ăn mang về nuôi mẹ.", tag: "Đọc hiểu" },
+                    { type: "multiple", q: "Câu nào sau đây là CÂU KHIẾN?", options: ["Bồ Nông rất ngoan.", "Mẹ ơi, con bắt được cá này!", "Cậu hãy giữ trật tự đi!", "Trời nắng quá!"], correct: 2, explanation: "Câu khiến dùng để yêu cầu, đề nghị, khuyên bảo người khác làm gì. 'Cậu hãy giữ trật tự đi!' là câu yêu cầu.", tag: "Kiểu câu" }
+                ]
+            },
+            {
+                id: 9, title: "Đề 9: Luyện tập dãy số",
+                questions: [
+                    { type: "input", q: "Tính tổng dãy số: A = 1 + 5 + 9 + 13 + 17 + 21. Tổng A bằng bao nhiêu?", correct: "66", explanation: "Đây là dãy số cách đều 4 đơn vị. Ta có thể nhóm cặp: (1+21) + (5+17) + (9+13) = 22 + 22 + 22 = 66.", tag: "Dãy số cách đều" },
+                    { type: "multiple", q: "Tính thuận tiện: C = 15 x 56 + 56 x 17 + 32 x 44", options: ["2215", "3200", "4300", "5600"], correct: 1, explanation: "15x56 + 56x17 = 56 x (15+17) = 56 x 32. Vậy C = 56x32 + 32x44 = 32 x (56+44) = 32 x 100 = 3200.", tag: "Tính thuận tiện" }
+                ]
+            },
+            {
+                id: 10, title: "Đề 10: Tổng hợp Toán & Tiếng Việt",
+                questions: [
+                    { type: "multiple", q: "Từ 'chăm chỉ' có nghĩa giống với từ nào sau đây?", options: ["Lười nhác", "Siêng năng", "Hiền lành", "Thông minh"], correct: 1, explanation: "Chăm chỉ đồng nghĩa với siêng năng, chịu khó.", tag: "Từ đồng nghĩa" },
+                    { type: "input", q: "Có 8 xe như nhau chở được 104 bao hàng. Hỏi 35 xe như thế chở được bao nhiêu bao hàng?", correct: "455", explanation: "Bài toán rút về đơn vị: 1 xe chở được 104 : 8 = 13 (bao). 35 xe chở được: 13 x 35 = 455 (bao).", tag: "Bài toán rút về đơn vị" },
+                    { type: "multiple", q: "Dấu ngoặc kép trong câu Thỏ nói: 'Tớ ăn, chỉ một mình tớ no bụng' có tác dụng gì?", options: ["Báo hiệu từ được dùng với nghĩa đặc biệt", "Báo hiệu phần giải thích", "Báo hiệu lời nói trực tiếp của nhân vật", "Đánh dấu tên tác phẩm"], correct: 2, explanation: "Dấu ngoặc kép đứng sau dấu hai chấm dùng để trích dẫn nguyên văn lời nói của nhân vật Thỏ.", tag: "Dấu câu" }
                 ]
             }
-            // Dữ liệu này có thể mở rộng lên 10 đề dựa trên văn bản của bạn.
         ];
 
         const App = () => {
-            const [view, setView] = useState('home'); // home, quiz, result
+            const [view, setView] = useState('home'); 
             const [currentQuiz, setCurrentQuiz] = useState(null);
             const [answers, setAnswers] = useState({});
-            const [showFeedback, setShowFeedback] = useState(false);
-            const [finalScore, setFinalScore] = useState(0);
 
             const startQuiz = (quiz) => {
                 setCurrentQuiz(quiz);
                 setAnswers({});
-                setShowFeedback(false);
                 setView('quiz');
+                window.scrollTo(0,0);
             };
 
-            const handleSubmit = () => {
-                let score = 0;
-                currentQuiz.questions.forEach((q, idx) => {
-                    if (q.type === 'multiple') {
-                        if (answers[idx] === q.correct) score++;
-                    } else {
-                        if (answers[idx]?.toString().toLowerCase().trim() === q.correct.toLowerCase()) score++;
-                    }
-                });
-                setFinalScore(score);
+            const submitQuiz = () => {
                 setView('result');
+                window.scrollTo(0,0);
             };
 
-            const getEvaluation = () => {
-                const percent = (finalScore / currentQuiz.questions.length) * 100;
-                if (percent === 100) return {
-                    rank: "Xuất sắc!",
-                    msg: "Oa! Con làm bài tuyệt vời quá. Điểm mạnh của con là sự cẩn thận và nắm rất chắc kiến thức.",
-                    advice: "Hãy tiếp tục phát huy phong độ này ở các đề khó hơn nhé!"
+            const getScore = () => {
+                let score = 0;
+                currentQuiz.questions.forEach((q, i) => {
+                    if (q.type === 'multiple' && answers[i] === q.correct) score++;
+                    if (q.type === 'input' && answers[i]?.toString().trim() === q.correct) score++;
+                });
+                return score;
+            };
+
+            const getFeedback = (score, total) => {
+                const ratio = score / total;
+                if (ratio === 1) return {
+                    title: "Xuất sắc! Điểm 10 tuyệt đối! 🏆",
+                    text: "Con làm bài quá tuyệt vời! Điểm mạnh của con là đọc kĩ đề, tính toán rất cẩn thận và nắm chắc ngữ pháp. Hãy tiếp tục phát huy ở những đề tiếp theo nhé, cô rất tự hào về con!"
                 };
-                if (percent >= 70) return {
-                    rank: "Khá tốt",
-                    msg: "Chúc mừng con! Con đã hiểu bài rất tốt. Một vài lỗi nhỏ không đáng kể đâu nè.",
-                    advice: "Con hãy xem lại các câu sai để rút kinh nghiệm, lần sau chắc chắn sẽ đạt điểm tuyệt đối!"
+                if (ratio >= 0.5) return {
+                    title: "Khá tốt! Con đã rất nỗ lực! ⭐",
+                    text: "Chúc mừng con đã hoàn thành bài! Con đã hiểu bài, tuy nhiên vẫn còn một chút nhầm lẫn nhỏ. Con hãy xem kĩ phần cô giảng lại bên dưới để rút kinh nghiệm nhé. Cố lên, lần sau chắc chắn con sẽ đạt điểm tối đa!"
                 };
                 return {
-                    rank: "Cần cố gắng",
-                    msg: "Cố lên nào! Con đã rất nỗ lực hoàn thành bài tập rồi. Đây là bước đầu để mình giỏi hơn đấy.",
-                    advice: "Con đừng buồn nhé, hãy đọc kỹ phần giảng lại bên dưới để nắm vững kiến thức hơn."
+                    title: "Cần cố gắng thêm một chút nhé! 💪",
+                    text: "Không sao đâu, quan trọng là con đã dám thử sức! Có thể con hơi vội vàng hoặc quên một vài công thức nhỏ. Hãy đọc kĩ phần 'Cô giảng lại' để hiểu cách làm, sau đó tự làm lại một lần nữa là con sẽ giỏi ngay thôi. Cô luôn tin tưởng con!"
                 };
             };
 
             if (view === 'home') {
                 return (
-                    <div className="max-w-4xl mx-auto p-6">
-                        <header className="text-center mb-10">
-                            <h1 className="text-4xl font-bold text-blue-600 mb-2">Trung Tâm Ôn Tập Thông Minh</h1>
-                            <p className="text-gray-600">Dành cho các chiến binh nhỏ tuổi. Chọn một đề để bắt đầu nhé!</p>
-                        </header>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="max-w-5xl mx-auto p-4 md:p-8">
+                        <div className="text-center mb-12 mt-6">
+                            <h1 className="text-4xl md:text-5xl font-extrabold text-blue-600 mb-4 tracking-tight">Ôn Tập Cùng Cô Giáo 👩‍🏫</h1>
+                            <p className="text-lg text-gray-600">Phần mềm giúp các chiến binh nhỏ rèn luyện Toán và Tiếng Việt siêu tốc!</p>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             {quizData.map(quiz => (
-                                <div key={quiz.id} onClick={() => startQuiz(quiz)} className="glass-card p-6 cursor-pointer hover:shadow-xl transition-all border-b-4 border-blue-400">
-                                    <div className="flex justify-between items-center">
-                                        <div>
-                                            <h3 className="text-xl font-bold text-gray-800">{quiz.title}</h3>
-                                            <p className="text-sm text-gray-500 mt-2">{quiz.questions.length} câu hỏi • Toán & Tiếng Việt</p>
-                                        </div>
-                                        <ChevronRight className="text-blue-500" />
+                                <div key={quiz.id} onClick={() => startQuiz(quiz)} className="glass-card p-6 cursor-pointer hover:-translate-y-1 transition-all duration-300">
+                                    <div className="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-xl mb-4">
+                                        <i className="fas fa-book-open"></i>
                                     </div>
+                                    <h3 className="text-xl font-bold mb-2">{quiz.title}</h3>
+                                    <p className="text-sm text-gray-500 font-semibold mb-4">{quiz.questions.length} câu hỏi tương tác</p>
+                                    <button className="text-blue-600 font-bold flex items-center hover:text-blue-800">
+                                        Bắt đầu làm bài <i className="fas fa-arrow-right ml-2"></i>
+                                    </button>
                                 </div>
                             ))}
                         </div>
@@ -186,96 +177,102 @@ quiz:Phần Mềm Ôn Tập Toán & Tiếng Việt Tiểu Học:phan_mem_on_tap.
             if (view === 'quiz') {
                 return (
                     <div className="max-w-3xl mx-auto p-4 md:p-8">
-                        <div className="flex justify-between items-center mb-6">
-                            <button onClick={() => setView('home')} className="flex items-center text-gray-600 hover:text-blue-500">
-                                <RotateCcw size={20} className="mr-2"/> Thoát
-                            </button>
-                            <span className="font-bold text-blue-600">{currentQuiz.title}</span>
+                        <button onClick={() => setView('home')} className="mb-6 font-bold text-gray-500 hover:text-blue-600 flex items-center">
+                            <i className="fas fa-chevron-left mr-2"></i> Quay lại Danh sách
+                        </button>
+                        <h2 className="text-3xl font-extrabold text-blue-600 mb-8">{currentQuiz.title}</h2>
+                        
+                        <div className="space-y-8 mb-10">
+                            {currentQuiz.questions.map((q, idx) => (
+                                <div key={idx} className="glass-card p-6 md:p-8">
+                                    <div className="flex items-start mb-6">
+                                        <span className="bg-blue-600 text-white font-bold px-4 py-1 rounded-full mr-4 shrink-0">Câu {idx + 1}</span>
+                                        <p className="text-xl font-semibold leading-relaxed">{q.q}</p>
+                                    </div>
+
+                                    {q.type === 'multiple' ? (
+                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                            {q.options.map((opt, optIdx) => (
+                                                <div 
+                                                    key={optIdx}
+                                                    onClick={() => setAnswers({...answers, [idx]: optIdx})}
+                                                    className={`option-card p-4 text-center font-semibold text-lg ${answers[idx] === optIdx ? 'selected' : ''}`}
+                                                >
+                                                    {opt}
+                                                </div>
+                                            ))}
+                                        </div>
+                                    ) : (
+                                        <div className="mt-4">
+                                            <input 
+                                                type="text"
+                                                value={answers[idx] || ''}
+                                                onChange={(e) => setAnswers({...answers, [idx]: e.target.value})}
+                                                placeholder="Nhập đáp án của con vào đây..."
+                                                className="w-full p-4 border-2 border-gray-300 rounded-xl font-bold text-lg focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all"
+                                            />
+                                        </div>
+                                    )}
+                                </div>
+                            ))}
                         </div>
 
-                        {currentQuiz.questions.map((q, idx) => (
-                            <div key={idx} className="glass-card p-6 mb-8">
-                                <div className="flex items-start mb-4">
-                                    <span className="bg-blue-100 text-blue-600 font-bold px-3 py-1 rounded-lg mr-3">Câu {idx + 1}</span>
-                                    <p className="text-lg font-semibold text-gray-800">{q.q}</p>
-                                </div>
-
-                                {q.type === 'multiple' ? (
-                                    <div className="space-y-3">
-                                        {q.options.map((opt, oIdx) => (
-                                            <div 
-                                                key={oIdx} 
-                                                onClick={() => setAnswers({...answers, [idx]: oIdx})}
-                                                className={`option-card p-4 rounded-xl shadow-sm ${answers[idx] === oIdx ? 'bg-blue-50 border-blue-500' : 'bg-white'}`}
-                                            >
-                                                {opt}
-                                            </div>
-                                        ))}
-                                    </div>
-                                ) : (
-                                    <input 
-                                        type="text" 
-                                        className="w-full p-4 border-2 border-gray-200 rounded-xl focus:border-blue-500 outline-none"
-                                        placeholder="Nhập câu trả lời của con..."
-                                        onChange={(e) => setAnswers({...answers, [idx]: e.target.value})}
-                                    />
-                                )}
-                            </div>
-                        ))}
-
                         <button 
-                            onClick={handleSubmit}
-                            className="w-full gradient-btn text-white font-bold py-4 rounded-2xl shadow-lg mb-10"
+                            onClick={submitQuiz}
+                            className="w-full btn-primary font-bold text-xl py-4 rounded-2xl flex items-center justify-center mb-10"
                         >
-                            Nộp bài và xem kết quả
+                            <i className="fas fa-check-circle mr-2"></i> Nộp Bài Ngay
                         </button>
                     </div>
                 );
             }
 
             if (view === 'result') {
-                const evalData = getEvaluation();
+                const score = getScore();
+                const total = currentQuiz.questions.length;
+                const feedback = getFeedback(score, total);
+
                 return (
-                    <div className="max-w-4xl mx-auto p-6">
-                        <div className="glass-card p-8 text-center mb-8 border-t-8 border-yellow-400">
-                            <div className="flex justify-center mb-4">
-                                <div className="p-4 bg-yellow-100 rounded-full text-yellow-600">
-                                    <Award size={64} />
-                                </div>
-                            </div>
-                            <h2 className="text-3xl font-bold mb-2">Kết quả: {finalScore} / {currentQuiz.questions.length}</h2>
-                            <p className="text-xl font-bold text-blue-600 mb-4">{evalData.rank}</p>
-                            <div className="bg-blue-50 p-4 rounded-xl text-left border-l-4 border-blue-400 mb-4">
-                                <p className="text-gray-700 italic">" {evalData.msg} "</p>
-                            </div>
-                            <div className="bg-green-50 p-4 rounded-xl text-left border-l-4 border-green-400">
-                                <p className="text-gray-700 font-semibold text-sm">Lời khuyên của cô: {evalData.advice}</p>
+                    <div className="max-w-4xl mx-auto p-4 md:p-8">
+                        <div className="glass-card p-8 mb-10 text-center border-t-8 border-yellow-400">
+                            <h2 className="text-5xl font-extrabold mb-4">{score} / {total}</h2>
+                            <h3 className="text-2xl font-bold text-blue-600 mb-4">{feedback.title}</h3>
+                            <div className="bg-blue-50 rounded-xl p-6 text-left border-l-4 border-blue-500">
+                                <p className="text-gray-700 text-lg leading-relaxed"><i className="fas fa-quote-left text-blue-300 mr-2"></i> {feedback.text}</p>
                             </div>
                         </div>
 
-                        <h3 className="text-2xl font-bold mb-6 text-gray-800">Phân tích chi tiết câu sai & Giảng bài</h3>
-                        <div className="space-y-6">
+                        <h3 className="text-2xl font-extrabold mb-6 flex items-center">
+                            <i className="fas fa-search-plus text-blue-600 mr-3"></i> Sửa bài & Giảng giải chi tiết
+                        </h3>
+                        
+                        <div className="space-y-6 mb-12">
                             {currentQuiz.questions.map((q, idx) => {
-                                const isCorrect = q.type === 'multiple' ? answers[idx] === q.correct : answers[idx]?.toString().toLowerCase().trim() === q.correct.toLowerCase();
+                                const isCorrect = (q.type === 'multiple' && answers[idx] === q.correct) || (q.type === 'input' && answers[idx]?.toString().trim() === q.correct);
+                                
                                 return (
                                     <div key={idx} className={`glass-card p-6 border-l-8 ${isCorrect ? 'border-green-500' : 'border-red-500'}`}>
-                                        <div className="flex items-center mb-2">
-                                            {isCorrect ? <CheckCircle2 className="text-green-500 mr-2" /> : <XCircle className="text-red-500 mr-2" />}
-                                            <span className="font-bold">Câu {idx + 1}: {isCorrect ? 'Chính xác!' : 'Cần xem lại'}</span>
+                                        <div className="flex items-center mb-3">
+                                            {isCorrect ? 
+                                                <span className="text-green-600 font-bold bg-green-100 px-3 py-1 rounded-full text-sm"><i className="fas fa-check mr-1"></i> Chính xác</span> : 
+                                                <span className="text-red-600 font-bold bg-red-100 px-3 py-1 rounded-full text-sm"><i className="fas fa-times mr-1"></i> Chưa chính xác</span>
+                                            }
                                         </div>
-                                        <p className="text-gray-700 mb-4">{q.q}</p>
+                                        <p className="font-semibold text-lg mb-4">{idx + 1}. {q.q}</p>
                                         
                                         {!isCorrect && (
-                                            <div className="mt-4 p-4 bg-orange-50 rounded-xl">
-                                                <div className="flex items-center text-orange-600 mb-2">
-                                                    <Brain size={18} className="mr-2" />
-                                                    <span className="font-bold">Cô giảng lại cho con nhé:</span>
+                                            <div className="bg-orange-50 p-5 rounded-xl border border-orange-100 relative overflow-hidden">
+                                                <div className="flex items-center text-orange-600 font-bold mb-2 text-lg">
+                                                    <i className="fas fa-lightbulb mr-2"></i> Cô giảng lại cho con nhé:
                                                 </div>
-                                                <p className="text-gray-700 text-sm leading-relaxed">{q.explanation}</p>
-                                                <div className="mt-3 flex items-center text-blue-600">
-                                                    <Lightbulb size={16} className="mr-2" />
-                                                    <span className="text-xs font-bold uppercase tracking-wider">Chủ điểm kiến thức: {q.tag}</span>
-                                                </div>
+                                                <p className="text-gray-700 leading-relaxed z-10 relative">{q.explanation}</p>
+                                                <i className="fas fa-chalkboard-teacher absolute -bottom-4 -right-2 text-6xl text-orange-100 z-0 opacity-50"></i>
+                                            </div>
+                                        )}
+                                        
+                                        {isCorrect && (
+                                            <div className="mt-3 flex items-center text-green-600 text-sm font-bold">
+                                                <i className="fas fa-star mr-2"></i> Kiến thức: {q.tag}
                                             </div>
                                         )}
                                     </div>
@@ -285,9 +282,9 @@ quiz:Phần Mềm Ôn Tập Toán & Tiếng Việt Tiểu Học:phan_mem_on_tap.
 
                         <button 
                             onClick={() => setView('home')}
-                            className="mt-10 mb-20 w-full bg-gray-800 text-white font-bold py-4 rounded-2xl flex items-center justify-center shadow-lg"
+                            className="w-full bg-slate-800 text-white font-bold text-xl py-4 rounded-2xl flex items-center justify-center hover:bg-slate-700 transition"
                         >
-                            <RotateCcw className="mr-2" /> Làm đề khác
+                            <i className="fas fa-undo mr-2"></i> Trở về Danh sách bài ôn tập
                         </button>
                     </div>
                 );
@@ -299,17 +296,3 @@ quiz:Phần Mềm Ôn Tập Toán & Tiếng Việt Tiểu Học:phan_mem_on_tap.
     </script>
 </body>
 </html>
-```eof
-
-### Hướng dẫn sử dụng phần mềm:
-
-1.  **Cách mở:** Bạn hãy lưu nội dung mã ở trên vào một tệp có tên là `on_tap_toan_tieng_viet.html`. Sau đó, chỉ cần nhấn đúp chuột vào tệp này, phần mềm sẽ mở ra trên trình duyệt web (Chrome, Edge, Safari...) của máy tính hoặc điện thoại.
-2.  **Cấu trúc:**
-    *   **Trang chủ:** Liệt kê danh sách các đề ôn tập (tôi đã tích hợp các dạng bài từ phép tính, hình học đến tiếng Việt từ tài liệu bạn đưa).
-    *   **Làm bài:** Học sinh chọn đáp án trắc nghiệm hoặc nhập số/chữ vào ô trống (dạng tương tác).
-    *   **Chấm điểm:** Hệ thống sẽ chấm ngay sau khi nộp bài.
-    *   **Phân tích & Giảng bài:** Đây là phần quan trọng nhất. Nếu học sinh sai, hệ thống sẽ hiện một khung **"Cô giảng lại cho con nhé"**. Ở đó, tôi đã viết lời giải chi tiết từng bước, cực kỳ dễ hiểu, giúp học sinh nắm vững lại kiến thức vừa hổng.
-    *   **Đánh giá:** Dựa trên tỉ lệ đúng, phần mềm sẽ khen ngợi những điểm mạnh (ví dụ: tính toán nhanh, nhớ từ loại tốt) và khuyên học sinh chú ý hơn ở các điểm yếu (ví dụ: làm tròn số, đọc kỹ đề).
-
-**Lời khuyên cho học sinh:**
-Con hãy thật bình tĩnh khi làm bài nhé. Nếu có câu nào chưa làm được, hãy cứ thử sức mình. Sau khi xem phần hướng dẫn của "Cô giáo ảo" trong phần mềm, con sẽ thấy mọi bài toán đều có cách giải rất thú vị. Chúc con ôn tập thật tốt và đạt kết quả cao như ý muốn! Cô tin con làm được!
