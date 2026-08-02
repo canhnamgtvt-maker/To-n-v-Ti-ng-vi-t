@@ -3,296 +3,4287 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phần Mềm Ôn Tập Toán & Tiếng Việt</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
-    <!-- Thư viện icon -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title>Phần Mềm Ôn Tập Học Kì - 20 Đề Thi</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
-        body { font-family: 'Nunito', sans-serif; background-color: #f0f9ff; color: #334155; }
-        .glass-card { background: rgba(255, 255, 255, 0.95); border-radius: 24px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); border: 2px solid #e2e8f0; }
-        .option-card { cursor: pointer; transition: all 0.2s; border: 2px solid #e2e8f0; border-radius: 16px; }
-        .option-card:hover { border-color: #3b82f6; background-color: #eff6ff; transform: translateY(-2px); }
-        .selected { border-color: #3b82f6 !important; background-color: #eff6ff !important; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2); }
-        .btn-primary { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white; transition: all 0.3s; }
-        .btn-primary:hover { transform: scale(1.02); box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3); }
-        .correct-ans { border-color: #22c55e !important; background-color: #dcfce7 !important; }
-        .wrong-ans { border-color: #ef4444 !important; background-color: #fee2e2 !important; }
+        
+        * { box-sizing: border-box; font-family: 'Nunito', sans-serif; }
+        body { background-color: #f8fafc; color: #334155; margin: 0; padding: 20px; line-height: 1.6; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        
+        h1 { color: #2563eb; font-size: 38px; text-align: center; margin-bottom: 10px; font-weight: 800; text-transform: uppercase; }
+        h2 { color: #1e40af; font-size: 24px; margin-bottom: 20px; }
+        h3 { color: #1e3a8a; font-size: 18px; margin: 0 0 10px 0; }
+        .text-center { text-align: center; }
+        
+        .card { background: #ffffff; border-radius: 20px; padding: 25px; margin-bottom: 25px; box-shadow: 0 8px 30px rgba(0,0,0,0.06); border: 2px solid #e2e8f0; }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        
+        .quiz-item { cursor: pointer; transition: 0.3s ease; display: flex; align-items: center; background: #fff; }
+        .quiz-item:hover { border-color: #3b82f6; transform: translateY(-5px); box-shadow: 0 12px 35px rgba(59, 130, 246, 0.15); }
+        
+        .quiz-icon { width: 50px; height: 50px; background: linear-gradient(135deg, #60a5fa, #3b82f6); color: white; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; margin-right: 15px; flex-shrink: 0; }
+        .quiz-icon.mixed { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        
+        .btn { display: inline-block; padding: 15px 30px; font-size: 18px; font-weight: bold; border-radius: 12px; cursor: pointer; text-align: center; border: none; transition: 0.2s; width: 100%; }
+        .btn-primary { background: linear-gradient(135deg, #3b82f6, #2563eb); color: white; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3); }
+        .btn-primary:hover { transform: scale(1.02); }
+        .btn-back { background: #e2e8f0; color: #475569; width: auto; padding: 10px 20px; font-size: 16px; margin-bottom: 20px; display: inline-flex; align-items: center; border-radius: 10px; cursor: pointer; border: none; font-weight: bold;}
+        .btn-back:hover { background: #cbd5e1; }
+
+        .question-number { background: #3b82f6; color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 14px; margin-right: 15px; flex-shrink: 0; }
+        .question-header { display: flex; align-items: flex-start; margin-bottom: 20px; }
+        .question-text { font-size: 18px; font-weight: 700; color: #1e293b; margin: 0; }
+        
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        @media (max-width: 600px) { .options-grid { grid-template-columns: 1fr; } }
+        
+        .option { padding: 15px; border: 2px solid #e2e8f0; border-radius: 12px; cursor: pointer; transition: 0.2s; font-weight: 600; display: flex; align-items: center; }
+        .option:hover { border-color: #93c5fd; background: #eff6ff; }
+        .option.selected { border-color: #3b82f6; background: #eff6ff; }
+        .option-circle { width: 20px; height: 20px; border: 2px solid #cbd5e1; border-radius: 50%; margin-right: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .option.selected .option-circle { border-color: #3b82f6; background: #3b82f6; }
+        .option.selected .option-circle::after { content: ''; width: 8px; height: 8px; background: white; border-radius: 50%; }
+        
+        .input-box { width: 100%; padding: 15px; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 18px; font-weight: 600; outline: none; }
+        .input-box:focus { border-color: #3b82f6; box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1); }
+        
+        .result-header { text-align: center; padding: 40px 20px; border-top: 8px solid #fbbf24; }
+        .score { font-size: 60px; font-weight: 900; color: #2563eb; margin: 10px 0; }
+        .explain-box { background: #fff7ed; border: 2px solid #ffedd5; padding: 20px; border-radius: 12px; margin-top: 20px; }
+        .explain-title { color: #ea580c; font-weight: 800; font-size: 18px; margin-bottom: 10px; }
+        
+        .status-badge { padding: 5px 12px; border-radius: 20px; font-size: 14px; font-weight: bold; }
+        .correct-status { color: #16a34a; background: #dcfce7; }
+        .wrong-status { color: #dc2626; background: #fee2e2; }
     </style>
 </head>
 <body>
-    <div id="root"></div>
 
-    <script type="text/babel">
-        const { useState } = React;
+<div id="app" class="container"></div>
 
-        const quizData = [
+<script>
+    const quizData = [
+    {
+        "id": 1,
+        "title": "Đề 1: Chuyên đề Phép Cộng & Trừ",
+        "questions": [
             {
-                id: 1, title: "Đề 1: Số học cơ bản & Dãy số",
-                questions: [
-                    { type: "multiple", q: "Làm tròn số 42 637 đến hàng nghìn ta được số:", options: ["42 000", "42 600", "43 000", "43 600"], correct: 2, explanation: "Chữ số hàng trăm là 6 (lớn hơn 5) nên ta cộng thêm 1 vào hàng nghìn (2 thành 3) và chuyển các số phía sau thành 0. Kết quả là 43 000.", tag: "Làm tròn số" },
-                    { type: "input", q: "Thửa ruộng thứ nhất thu hoạch được 2 451 kg thóc, thửa ruộng thứ hai thu được gấp 3 thửa ruộng thứ nhất. Tính số thóc thửa ruộng thứ hai (nhập số kg)?", correct: "7353", explanation: "Gấp 3 lần nghĩa là làm phép nhân. Ta có: 2 451 x 3 = 7353 (kg).", tag: "Toán có lời văn" },
-                    { type: "multiple", q: "Nhận định nào sau đây KHÔNG đúng về khối lập phương?", options: ["Có tất cả 8 đỉnh", "Có tất cả 8 mặt", "Có tất cả các cạnh bằng nhau", "Có tất cả 12 cạnh"], correct: 1, explanation: "Khối lập phương chỉ có 6 mặt thôi con nhé (ví dụ như con xúc xắc có 6 mặt đó). Các nhận định 8 đỉnh, 12 cạnh bằng nhau đều đúng.", tag: "Hình học" }
-                ]
+                "type": "input",
+                "q": "Tính kết quả: 78170 + 3824 = ?",
+                "correct": "81994",
+                "explanation": "Thực hiện phép cộng: 78170 + 3824 = 81994.",
+                "tag": "Phép cộng"
             },
             {
-                id: 2, title: "Đề 2: Tiếng Việt - Từ loại",
-                questions: [
-                    { type: "multiple", q: "Trong câu 'Loài tre đâu chịu mọc cong / Chưa lên đã nhọn như chông lạ thường', từ 'nhọn' thuộc từ loại nào?", options: ["Danh từ", "Động từ", "Tính từ", "Đại từ"], correct: 2, explanation: "Từ 'nhọn' chỉ đặc điểm (hình dáng) của măng tre, do đó nó là Tính từ.", tag: "Tính từ" },
-                    { type: "input", q: "Tìm một từ TRÁI NGHĨA với từ 'cộc' (trong câu: Có manh áo cộc tre nhường cho con):", correct: "dài", explanation: "'Cộc' (hay ngắn) trái nghĩa với 'dài' (ví dụ: áo cộc tay trái nghĩa với áo dài tay).", tag: "Từ trái nghĩa" },
-                    { type: "multiple", q: "Bác Hồ sinh năm 1890, thuộc thế kỉ 19. Chữ số La Mã thể hiện thế kỉ 19 là:", options: ["XVIIII", "XIV", "XIX", "XXI"], correct: 2, explanation: "X = 10, IX = 9. Ghép lại XIX = 19.", tag: "Số La Mã" }
-                ]
+                "type": "input",
+                "q": "Tính kết quả: 20462 + 23828 = ?",
+                "correct": "44290",
+                "explanation": "Thực hiện phép cộng: 20462 + 23828 = 44290.",
+                "tag": "Phép cộng"
             },
             {
-                id: 3, title: "Đề 3: Phép tính & Diện tích",
-                questions: [
-                    { type: "input", q: "Tính kết quả phép tính: 5632 x 6 = ?", correct: "33792", explanation: "Thực hiện nhân từ phải qua trái: 6x2=12 viết 2 nhớ 1; 6x3=18 nhớ 1 là 19 viết 9 nhớ 1; 6x6=36 nhớ 1 là 37 viết 7 nhớ 3; 6x5=30 nhớ 3 là 33. Kết quả 33792.", tag: "Phép nhân" },
-                    { type: "multiple", q: "Khu đất hình chữ nhật có chiều rộng 9m và bằng nửa chiều dài. Chiều dài là bao nhiêu?", options: ["4,5m", "11m", "18m", "81m"], correct: 2, explanation: "Chiều rộng bằng một nửa chiều dài, nên chiều dài gấp đôi chiều rộng. Chiều dài = 9 x 2 = 18m.", tag: "Hình học" },
-                    { type: "input", q: "Một phép chia có số chia là 7, số dư là 5. Muốn phép chia đó trở thành phép chia hết và thương tăng thêm 2 đơn vị thì phải thêm vào số bị chia bao nhiêu đơn vị?", correct: "9", explanation: "Để phép chia hết và thương tăng 1 đơn vị, ta cần thêm: 7 - 5 = 2 đơn vị. Để thương tăng thêm 2 đơn vị, ta cộng thêm 1 lần số chia nữa: 2 + 7 = 9 đơn vị.", tag: "Phép chia có dư" }
-                ]
+                "type": "input",
+                "q": "Tính kết quả: 50783 + 34733 = ?",
+                "correct": "85516",
+                "explanation": "Thực hiện phép cộng: 50783 + 34733 = 85516.",
+                "tag": "Phép cộng"
             },
             {
-                id: 4, title: "Đề 4: Đọc hiểu văn bản",
-                questions: [
-                    { type: "multiple", q: "Vì sao Én Con lo lắng và sợ hãi khi phải bay qua sông? (Đọc hiểu: Hãy tin vào chính mình)", options: ["Sợ có con vật lạ tấn công", "Sợ bị chóng mặt và rơi xuống sông", "Sợ bão lớn", "Sợ quái vật"], correct: 1, explanation: "Theo bài đọc, Én Con sợ nhìn dòng sông nước chảy xiết sẽ bị chóng mặt và rơi xuống mất.", tag: "Đọc hiểu" },
-                    { type: "multiple", q: "Chiếc lá bố đưa cho Én con có thực sự thần kì không?", options: ["Có, nó giúp Én không bị rơi", "Không, nó làm từ phép thuật của tiên", "Không, đó chỉ là chiếc lá bình thường", "Có, nó là bùa hộ mệnh"], correct: 2, explanation: "Bố Én nói: 'Không phải chiếc lá thần kì đâu con ạ. Đó chỉ là chiếc lá bình thường. Cái chính là con đã vững tin và rất cố gắng'.", tag: "Đọc hiểu" },
-                    { type: "multiple", q: "Từ cùng nghĩa với 'cố gắng' là:", options: ["Lười biếng", "Nỗ lực", "Chán nản", "Bỏ cuộc"], correct: 1, explanation: "Cố gắng, nỗ lực, phấn đấu là các từ đồng nghĩa chỉ sự quyết tâm làm một việc gì đó.", tag: "Từ đồng nghĩa" }
-                ]
+                "type": "input",
+                "q": "Tính kết quả: 41219 + 37080 = ?",
+                "correct": "78299",
+                "explanation": "Thực hiện phép cộng: 41219 + 37080 = 78299.",
+                "tag": "Phép cộng"
             },
             {
-                id: 5, title: "Đề 5: Biểu thức & Số lượng",
-                questions: [
-                    { type: "input", q: "Tuấn viết cụm từ QUÊ HƯƠNG thành dãy. Cụm từ QUÊ HƯƠNG có mấy chữ cái?", correct: "8", explanation: "Đếm các chữ cái: Q-U-Ê-H-Ư-Ơ-N-G gồm 8 chữ cái (Lưu ý dấu cách không tính là chữ cái).", tag: "Toán suy luận" },
-                    { type: "input", q: "Tính giá trị biểu thức: B = (9082 - 8207) x 45", correct: "39375", explanation: "Thực hiện trong ngoặc trước: 9082 - 8207 = 875. Sau đó nhân: 875 x 45 = 39375.", tag: "Tính giá trị biểu thức" }
-                ]
+                "type": "input",
+                "q": "Tính kết quả: 36465 + 55936 = ?",
+                "correct": "92401",
+                "explanation": "Thực hiện phép cộng: 36465 + 55936 = 92401.",
+                "tag": "Phép cộng"
             },
             {
-                id: 6, title: "Đề 6: Thống kê & Xác suất",
-                questions: [
-                    { type: "multiple", q: "Trong hũ có 5 cái kẹo: 3 đỏ, 2 xanh. Lấy bất kì 2 cái. Sự kiện nào CÓ THỂ xảy ra?", options: ["Chắc chắn lấy 2 kẹo đỏ", "Chắc chắn lấy 2 kẹo xanh", "Có thể lấy được 2 kẹo đỏ hoặc 2 kẹo xanh", "Không thể lấy được kẹo đỏ"], correct: 2, explanation: "Vì có cả đỏ và xanh nên ta 'có thể' lấy được đỏ, hoặc 'có thể' lấy được xanh. Không có gì là 'chắc chắn' lấy được riêng 1 màu.", tag: "Xác suất" },
-                    { type: "input", q: "Bảng nhiệt độ: Hà Nội 38 độ, Sa Pa 20 độ, Cà Mau 30 độ. Nhiệt độ ở Sa Pa thấp hơn Hà Nội bao nhiêu độ?", correct: "18", explanation: "Lấy nhiệt độ Hà Nội trừ Sa Pa: 38 - 20 = 18 độ.", tag: "Thống kê biểu đồ" }
-                ]
+                "type": "input",
+                "q": "Tính kết quả: 34667 + 19985 = ?",
+                "correct": "54652",
+                "explanation": "Thực hiện phép cộng: 34667 + 19985 = 54652.",
+                "tag": "Phép cộng"
             },
             {
-                id: 7, title: "Đề 7: Trung bình cộng",
-                questions: [
-                    { type: "input", q: "Tìm số trung bình cộng của 3 số: 3012, 987 và 1035", correct: "1678", explanation: "Muốn tìm trung bình cộng, ta tính tổng rồi chia cho số các số hạng. (3012 + 987 + 1035) : 3 = 5034 : 3 = 1678.", tag: "Trung bình cộng" },
-                    { type: "input", q: "Hai số có trung bình cộng bằng 178. Biết số thứ hai là 100. Tìm số thứ nhất.", correct: "256", explanation: "Tổng của 2 số là: 178 x 2 = 356. Số thứ nhất là: 356 - 100 = 256.", tag: "Trung bình cộng" }
-                ]
+                "type": "input",
+                "q": "Tính kết quả: 69801 + 12158 = ?",
+                "correct": "81959",
+                "explanation": "Thực hiện phép cộng: 69801 + 12158 = 81959.",
+                "tag": "Phép cộng"
             },
             {
-                id: 8, title: "Đề 8: Đọc hiểu & Câu khiến",
-                questions: [
-                    { type: "multiple", q: "Trong câu chuyện Bồ Nông có hiếu, Bồ Nông ngậm cua cá vào miệng để làm gì?", options: ["Để ăn dần", "Để phần mẹ", "Để mang bán", "Để giấu các con vật khác"], correct: 1, explanation: "Chú Bồ Nông dùng miệng làm túi đựng thức ăn mang về nuôi mẹ.", tag: "Đọc hiểu" },
-                    { type: "multiple", q: "Câu nào sau đây là CÂU KHIẾN?", options: ["Bồ Nông rất ngoan.", "Mẹ ơi, con bắt được cá này!", "Cậu hãy giữ trật tự đi!", "Trời nắng quá!"], correct: 2, explanation: "Câu khiến dùng để yêu cầu, đề nghị, khuyên bảo người khác làm gì. 'Cậu hãy giữ trật tự đi!' là câu yêu cầu.", tag: "Kiểu câu" }
-                ]
+                "type": "input",
+                "q": "Tính kết quả: 78743 + 7249 = ?",
+                "correct": "85992",
+                "explanation": "Thực hiện phép cộng: 78743 + 7249 = 85992.",
+                "tag": "Phép cộng"
             },
             {
-                id: 9, title: "Đề 9: Luyện tập dãy số",
-                questions: [
-                    { type: "input", q: "Tính tổng dãy số: A = 1 + 5 + 9 + 13 + 17 + 21. Tổng A bằng bao nhiêu?", correct: "66", explanation: "Đây là dãy số cách đều 4 đơn vị. Ta có thể nhóm cặp: (1+21) + (5+17) + (9+13) = 22 + 22 + 22 = 66.", tag: "Dãy số cách đều" },
-                    { type: "multiple", q: "Tính thuận tiện: C = 15 x 56 + 56 x 17 + 32 x 44", options: ["2215", "3200", "4300", "5600"], correct: 1, explanation: "15x56 + 56x17 = 56 x (15+17) = 56 x 32. Vậy C = 56x32 + 32x44 = 32 x (56+44) = 32 x 100 = 3200.", tag: "Tính thuận tiện" }
-                ]
+                "type": "input",
+                "q": "Tính kết quả: 14827 + 16521 = ?",
+                "correct": "31348",
+                "explanation": "Thực hiện phép cộng: 14827 + 16521 = 31348.",
+                "tag": "Phép cộng"
             },
             {
-                id: 10, title: "Đề 10: Tổng hợp Toán & Tiếng Việt",
-                questions: [
-                    { type: "multiple", q: "Từ 'chăm chỉ' có nghĩa giống với từ nào sau đây?", options: ["Lười nhác", "Siêng năng", "Hiền lành", "Thông minh"], correct: 1, explanation: "Chăm chỉ đồng nghĩa với siêng năng, chịu khó.", tag: "Từ đồng nghĩa" },
-                    { type: "input", q: "Có 8 xe như nhau chở được 104 bao hàng. Hỏi 35 xe như thế chở được bao nhiêu bao hàng?", correct: "455", explanation: "Bài toán rút về đơn vị: 1 xe chở được 104 : 8 = 13 (bao). 35 xe chở được: 13 x 35 = 455 (bao).", tag: "Bài toán rút về đơn vị" },
-                    { type: "multiple", q: "Dấu ngoặc kép trong câu Thỏ nói: 'Tớ ăn, chỉ một mình tớ no bụng' có tác dụng gì?", options: ["Báo hiệu từ được dùng với nghĩa đặc biệt", "Báo hiệu phần giải thích", "Báo hiệu lời nói trực tiếp của nhân vật", "Đánh dấu tên tác phẩm"], correct: 2, explanation: "Dấu ngoặc kép đứng sau dấu hai chấm dùng để trích dẫn nguyên văn lời nói của nhân vật Thỏ.", tag: "Dấu câu" }
-                ]
+                "type": "input",
+                "q": "Tính kết quả: 76027 + 10476 = ?",
+                "correct": "86503",
+                "explanation": "Thực hiện phép cộng: 76027 + 10476 = 86503.",
+                "tag": "Phép cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 40006 - 5390 = ?",
+                "correct": "34616",
+                "explanation": "Thực hiện phép trừ: 40006 - 5390 = 34616.",
+                "tag": "Phép trừ"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 89480 - 29684 = ?",
+                "correct": "59796",
+                "explanation": "Thực hiện phép trừ: 89480 - 29684 = 59796.",
+                "tag": "Phép trừ"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 38633 - 5589 = ?",
+                "correct": "33044",
+                "explanation": "Thực hiện phép trừ: 38633 - 5589 = 33044.",
+                "tag": "Phép trừ"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 82132 - 71332 = ?",
+                "correct": "10800",
+                "explanation": "Thực hiện phép trừ: 82132 - 71332 = 10800.",
+                "tag": "Phép trừ"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 44960 - 3354 = ?",
+                "correct": "41606",
+                "explanation": "Thực hiện phép trừ: 44960 - 3354 = 41606.",
+                "tag": "Phép trừ"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 52363 - 23891 = ?",
+                "correct": "28472",
+                "explanation": "Thực hiện phép trừ: 52363 - 23891 = 28472.",
+                "tag": "Phép trừ"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 48711 - 41547 = ?",
+                "correct": "7164",
+                "explanation": "Thực hiện phép trừ: 48711 - 41547 = 7164.",
+                "tag": "Phép trừ"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 53427 - 10008 = ?",
+                "correct": "43419",
+                "explanation": "Thực hiện phép trừ: 53427 - 10008 = 43419.",
+                "tag": "Phép trừ"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 45980 - 42616 = ?",
+                "correct": "3364",
+                "explanation": "Thực hiện phép trừ: 45980 - 42616 = 3364.",
+                "tag": "Phép trừ"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 26414 - 13051 = ?",
+                "correct": "13363",
+                "explanation": "Thực hiện phép trừ: 26414 - 13051 = 13363.",
+                "tag": "Phép trừ"
             }
-        ];
+        ]
+    },
+    {
+        "id": 2,
+        "title": "Đề 2: Chuyên đề Phép Nhân & Chia",
+        "questions": [
+            {
+                "type": "input",
+                "q": "Tính kết quả: 160 x 83 = ?",
+                "correct": "13280",
+                "explanation": "Thực hiện phép nhân: 160 x 83 = 13280.",
+                "tag": "Phép nhân"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 5588 x 6 = ?",
+                "correct": "33528",
+                "explanation": "Thực hiện phép nhân: 5588 x 6 = 33528.",
+                "tag": "Phép nhân"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 7349 x 5 = ?",
+                "correct": "36745",
+                "explanation": "Thực hiện phép nhân: 7349 x 5 = 36745.",
+                "tag": "Phép nhân"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 7833 x 9 = ?",
+                "correct": "70497",
+                "explanation": "Thực hiện phép nhân: 7833 x 9 = 70497.",
+                "tag": "Phép nhân"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 7807 x 7 = ?",
+                "correct": "54649",
+                "explanation": "Thực hiện phép nhân: 7807 x 7 = 54649.",
+                "tag": "Phép nhân"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 9804 x 7 = ?",
+                "correct": "68628",
+                "explanation": "Thực hiện phép nhân: 9804 x 7 = 68628.",
+                "tag": "Phép nhân"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 651 x 61 = ?",
+                "correct": "39711",
+                "explanation": "Thực hiện phép nhân: 651 x 61 = 39711.",
+                "tag": "Phép nhân"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 6553 x 5 = ?",
+                "correct": "32765",
+                "explanation": "Thực hiện phép nhân: 6553 x 5 = 32765.",
+                "tag": "Phép nhân"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 888 x 19 = ?",
+                "correct": "16872",
+                "explanation": "Thực hiện phép nhân: 888 x 19 = 16872.",
+                "tag": "Phép nhân"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 608 x 23 = ?",
+                "correct": "13984",
+                "explanation": "Thực hiện phép nhân: 608 x 23 = 13984.",
+                "tag": "Phép nhân"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 21474 : 3 = ?",
+                "correct": "7158",
+                "explanation": "Thực hiện phép chia: 21474 : 3 = 7158.",
+                "tag": "Phép chia"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 69475 : 7 = ?",
+                "correct": "9925",
+                "explanation": "Thực hiện phép chia: 69475 : 7 = 9925.",
+                "tag": "Phép chia"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 66661 : 7 = ?",
+                "correct": "9523",
+                "explanation": "Thực hiện phép chia: 66661 : 7 = 9523.",
+                "tag": "Phép chia"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 12720 : 6 = ?",
+                "correct": "2120",
+                "explanation": "Thực hiện phép chia: 12720 : 6 = 2120.",
+                "tag": "Phép chia"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 21870 : 5 = ?",
+                "correct": "4374",
+                "explanation": "Thực hiện phép chia: 21870 : 5 = 4374.",
+                "tag": "Phép chia"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 9252 : 3 = ?",
+                "correct": "3084",
+                "explanation": "Thực hiện phép chia: 9252 : 3 = 3084.",
+                "tag": "Phép chia"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 32115 : 5 = ?",
+                "correct": "6423",
+                "explanation": "Thực hiện phép chia: 32115 : 5 = 6423.",
+                "tag": "Phép chia"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 9126 : 9 = ?",
+                "correct": "1014",
+                "explanation": "Thực hiện phép chia: 9126 : 9 = 1014.",
+                "tag": "Phép chia"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 57915 : 9 = ?",
+                "correct": "6435",
+                "explanation": "Thực hiện phép chia: 57915 : 9 = 6435.",
+                "tag": "Phép chia"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 48202 : 7 = ?",
+                "correct": "6886",
+                "explanation": "Thực hiện phép chia: 48202 : 7 = 6886.",
+                "tag": "Phép chia"
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "title": "Đề 3: Chuyên đề Dãy Số Cách Đều",
+        "questions": [
+            {
+                "type": "input",
+                "q": "Tính tổng của dãy số: 9 + 13 + 17 + ... + 41 + 45",
+                "correct": "270",
+                "explanation": "Dãy số cách đều 4 đơn vị. Số số hạng là 10. Tổng = (9 + 45) x 10 : 2 = 270.",
+                "tag": "Dãy số cách đều"
+            },
+            {
+                "type": "input",
+                "q": "Tính tổng của dãy số: 10 + 12 + 14 + ... + 28 + 30",
+                "correct": "220",
+                "explanation": "Dãy số cách đều 2 đơn vị. Số số hạng là 11. Tổng = (10 + 30) x 11 : 2 = 220.",
+                "tag": "Dãy số cách đều"
+            },
+            {
+                "type": "input",
+                "q": "Tính tổng của dãy số: 2 + 4 + 6 + ... + 22 + 24",
+                "correct": "156",
+                "explanation": "Dãy số cách đều 2 đơn vị. Số số hạng là 12. Tổng = (2 + 24) x 12 : 2 = 156.",
+                "tag": "Dãy số cách đều"
+            },
+            {
+                "type": "input",
+                "q": "Tính tổng của dãy số: 5 + 8 + 11 + ... + 41 + 44",
+                "correct": "343",
+                "explanation": "Dãy số cách đều 3 đơn vị. Số số hạng là 14. Tổng = (5 + 44) x 14 : 2 = 343.",
+                "tag": "Dãy số cách đều"
+            },
+            {
+                "type": "input",
+                "q": "Tính tổng của dãy số: 6 + 8 + 10 + ... + 28 + 30",
+                "correct": "234",
+                "explanation": "Dãy số cách đều 2 đơn vị. Số số hạng là 13. Tổng = (6 + 30) x 13 : 2 = 234.",
+                "tag": "Dãy số cách đều"
+            },
+            {
+                "type": "input",
+                "q": "Tính tổng của dãy số: 10 + 15 + 20 + ... + 65 + 70",
+                "correct": "520",
+                "explanation": "Dãy số cách đều 5 đơn vị. Số số hạng là 13. Tổng = (10 + 70) x 13 : 2 = 520.",
+                "tag": "Dãy số cách đều"
+            },
+            {
+                "type": "input",
+                "q": "Tính tổng của dãy số: 5 + 8 + 11 + ... + 35 + 38",
+                "correct": "258",
+                "explanation": "Dãy số cách đều 3 đơn vị. Số số hạng là 12. Tổng = (5 + 38) x 12 : 2 = 258.",
+                "tag": "Dãy số cách đều"
+            },
+            {
+                "type": "input",
+                "q": "Tính tổng của dãy số: 2 + 5 + 8 + ... + 47 + 50",
+                "correct": "442",
+                "explanation": "Dãy số cách đều 3 đơn vị. Số số hạng là 17. Tổng = (2 + 50) x 17 : 2 = 442.",
+                "tag": "Dãy số cách đều"
+            },
+            {
+                "type": "input",
+                "q": "Tính tổng của dãy số: 6 + 8 + 10 + ... + 32 + 34",
+                "correct": "300",
+                "explanation": "Dãy số cách đều 2 đơn vị. Số số hạng là 15. Tổng = (6 + 34) x 15 : 2 = 300.",
+                "tag": "Dãy số cách đều"
+            },
+            {
+                "type": "input",
+                "q": "Tính tổng của dãy số: 1 + 3 + 5 + ... + 37 + 39",
+                "correct": "400",
+                "explanation": "Dãy số cách đều 2 đơn vị. Số số hạng là 20. Tổng = (1 + 39) x 20 : 2 = 400.",
+                "tag": "Dãy số cách đều"
+            },
+            {
+                "type": "input",
+                "q": "Tính tổng của dãy số: 7 + 12 + 17 + ... + 57 + 62",
+                "correct": "414",
+                "explanation": "Dãy số cách đều 5 đơn vị. Số số hạng là 12. Tổng = (7 + 62) x 12 : 2 = 414.",
+                "tag": "Dãy số cách đều"
+            },
+            {
+                "type": "input",
+                "q": "Tính tổng của dãy số: 5 + 9 + 13 + ... + 73 + 77",
+                "correct": "779",
+                "explanation": "Dãy số cách đều 4 đơn vị. Số số hạng là 19. Tổng = (5 + 77) x 19 : 2 = 779.",
+                "tag": "Dãy số cách đều"
+            },
+            {
+                "type": "input",
+                "q": "Tính tổng của dãy số: 5 + 7 + 9 + ... + 23 + 25",
+                "correct": "165",
+                "explanation": "Dãy số cách đều 2 đơn vị. Số số hạng là 11. Tổng = (5 + 25) x 11 : 2 = 165.",
+                "tag": "Dãy số cách đều"
+            },
+            {
+                "type": "input",
+                "q": "Tính tổng của dãy số: 8 + 13 + 18 + ... + 78 + 83",
+                "correct": "728",
+                "explanation": "Dãy số cách đều 5 đơn vị. Số số hạng là 16. Tổng = (8 + 83) x 16 : 2 = 728.",
+                "tag": "Dãy số cách đều"
+            },
+            {
+                "type": "input",
+                "q": "Tính tổng của dãy số: 8 + 10 + 12 + ... + 32 + 34",
+                "correct": "294",
+                "explanation": "Dãy số cách đều 2 đơn vị. Số số hạng là 14. Tổng = (8 + 34) x 14 : 2 = 294.",
+                "tag": "Dãy số cách đều"
+            },
+            {
+                "type": "input",
+                "q": "Tính tổng của dãy số: 10 + 15 + 20 + ... + 55 + 60",
+                "correct": "385",
+                "explanation": "Dãy số cách đều 5 đơn vị. Số số hạng là 11. Tổng = (10 + 60) x 11 : 2 = 385.",
+                "tag": "Dãy số cách đều"
+            },
+            {
+                "type": "input",
+                "q": "Tính tổng của dãy số: 1 + 5 + 9 + ... + 45 + 49",
+                "correct": "325",
+                "explanation": "Dãy số cách đều 4 đơn vị. Số số hạng là 13. Tổng = (1 + 49) x 13 : 2 = 325.",
+                "tag": "Dãy số cách đều"
+            },
+            {
+                "type": "input",
+                "q": "Tính tổng của dãy số: 3 + 6 + 9 + ... + 57 + 60",
+                "correct": "630",
+                "explanation": "Dãy số cách đều 3 đơn vị. Số số hạng là 20. Tổng = (3 + 60) x 20 : 2 = 630.",
+                "tag": "Dãy số cách đều"
+            },
+            {
+                "type": "input",
+                "q": "Tính tổng của dãy số: 8 + 10 + 12 + ... + 28 + 30",
+                "correct": "228",
+                "explanation": "Dãy số cách đều 2 đơn vị. Số số hạng là 12. Tổng = (8 + 30) x 12 : 2 = 228.",
+                "tag": "Dãy số cách đều"
+            },
+            {
+                "type": "input",
+                "q": "Tính tổng của dãy số: 2 + 7 + 12 + ... + 42 + 47",
+                "correct": "245",
+                "explanation": "Dãy số cách đều 5 đơn vị. Số số hạng là 10. Tổng = (2 + 47) x 10 : 2 = 245.",
+                "tag": "Dãy số cách đều"
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "title": "Đề 4: Chuyên đề Trung Bình Cộng",
+        "questions": [
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 147, 834, 322, 845",
+                "correct": "537",
+                "explanation": "Tổng các số là 2148. Trung bình cộng là: 2148 : 4 = 537.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 583, 862, 273, 842",
+                "correct": "640",
+                "explanation": "Tổng các số là 2560. Trung bình cộng là: 2560 : 4 = 640.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 691, 224, 444",
+                "correct": "453",
+                "explanation": "Tổng các số là 1359. Trung bình cộng là: 1359 : 3 = 453.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 699, 899, 586",
+                "correct": "728",
+                "explanation": "Tổng các số là 2184. Trung bình cộng là: 2184 : 3 = 728.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 686, 229, 826, 915",
+                "correct": "664",
+                "explanation": "Tổng các số là 2656. Trung bình cộng là: 2656 : 4 = 664.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 469, 138, 896",
+                "correct": "501",
+                "explanation": "Tổng các số là 1503. Trung bình cộng là: 1503 : 3 = 501.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 644, 620, 415, 221",
+                "correct": "475",
+                "explanation": "Tổng các số là 1900. Trung bình cộng là: 1900 : 4 = 475.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 988, 580, 896, 580",
+                "correct": "761",
+                "explanation": "Tổng các số là 3044. Trung bình cộng là: 3044 : 4 = 761.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 155, 228, 275, 750",
+                "correct": "352",
+                "explanation": "Tổng các số là 1408. Trung bình cộng là: 1408 : 4 = 352.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 778, 149, 552",
+                "correct": "493",
+                "explanation": "Tổng các số là 1479. Trung bình cộng là: 1479 : 3 = 493.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 177, 161, 179, 915",
+                "correct": "358",
+                "explanation": "Tổng các số là 1432. Trung bình cộng là: 1432 : 4 = 358.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 275, 880, 375",
+                "correct": "510",
+                "explanation": "Tổng các số là 1530. Trung bình cộng là: 1530 : 3 = 510.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 578, 876, 579, 707",
+                "correct": "685",
+                "explanation": "Tổng các số là 2740. Trung bình cộng là: 2740 : 4 = 685.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 499, 715, 670",
+                "correct": "628",
+                "explanation": "Tổng các số là 1884. Trung bình cộng là: 1884 : 3 = 628.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 158, 799, 419, 324",
+                "correct": "425",
+                "explanation": "Tổng các số là 1700. Trung bình cộng là: 1700 : 4 = 425.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 648, 200, 393, 611",
+                "correct": "463",
+                "explanation": "Tổng các số là 1852. Trung bình cộng là: 1852 : 4 = 463.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 998, 319, 454, 553",
+                "correct": "581",
+                "explanation": "Tổng các số là 2324. Trung bình cộng là: 2324 : 4 = 581.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 906, 241, 898, 255",
+                "correct": "575",
+                "explanation": "Tổng các số là 2300. Trung bình cộng là: 2300 : 4 = 575.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 236, 676, 220, 456",
+                "correct": "397",
+                "explanation": "Tổng các số là 1588. Trung bình cộng là: 1588 : 4 = 397.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 754, 563, 857, 254",
+                "correct": "607",
+                "explanation": "Tổng các số là 2428. Trung bình cộng là: 2428 : 4 = 607.",
+                "tag": "Trung bình cộng"
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "title": "Đề 5: Chuyên đề Hình Học (Chu vi & Diện tích)",
+        "questions": [
+            {
+                "type": "input",
+                "q": "Một mảnh đất hình vuông có cạnh 11m. Tính diện tích mảnh đất đó (m2)?",
+                "correct": "121",
+                "explanation": "Diện tích hình vuông = Cạnh x Cạnh = 11 x 11 = 121 (m2).",
+                "tag": "Diện tích"
+            },
+            {
+                "type": "input",
+                "q": "Một khu vườn hình chữ nhật (dùng để trồng hoa mộc hương) có chiều dài 27m, chiều rộng 19m. Tính diện tích khu vườn đó (m2)?",
+                "correct": "513",
+                "explanation": "Diện tích hình chữ nhật = Dài x Rộng = 27 x 19 = 513 (m2).",
+                "tag": "Diện tích"
+            },
+            {
+                "type": "input",
+                "q": "Một mảnh đất hình vuông có cạnh 10m. Tính diện tích mảnh đất đó (m2)?",
+                "correct": "100",
+                "explanation": "Diện tích hình vuông = Cạnh x Cạnh = 10 x 10 = 100 (m2).",
+                "tag": "Diện tích"
+            },
+            {
+                "type": "input",
+                "q": "Một khu vườn hình chữ nhật (dùng để trồng hoa mộc hương) có chiều dài 18m, chiều rộng 13m. Tính diện tích khu vườn đó (m2)?",
+                "correct": "234",
+                "explanation": "Diện tích hình chữ nhật = Dài x Rộng = 18 x 13 = 234 (m2).",
+                "tag": "Diện tích"
+            },
+            {
+                "type": "input",
+                "q": "Một mảnh đất hình vuông có cạnh 11m. Tính diện tích mảnh đất đó (m2)?",
+                "correct": "121",
+                "explanation": "Diện tích hình vuông = Cạnh x Cạnh = 11 x 11 = 121 (m2).",
+                "tag": "Diện tích"
+            },
+            {
+                "type": "input",
+                "q": "Một mảnh đất hình vuông có cạnh 13m. Tính diện tích mảnh đất đó (m2)?",
+                "correct": "169",
+                "explanation": "Diện tích hình vuông = Cạnh x Cạnh = 13 x 13 = 169 (m2).",
+                "tag": "Diện tích"
+            },
+            {
+                "type": "input",
+                "q": "Một mảnh đất hình vuông có cạnh 16m. Tính diện tích mảnh đất đó (m2)?",
+                "correct": "256",
+                "explanation": "Diện tích hình vuông = Cạnh x Cạnh = 16 x 16 = 256 (m2).",
+                "tag": "Diện tích"
+            },
+            {
+                "type": "input",
+                "q": "Một sân tập pickleball hình chữ nhật có chiều dài 18m, chiều rộng 14m. Tính chu vi sân (m)?",
+                "correct": "64",
+                "explanation": "Chu vi hình chữ nhật = (Dài + Rộng) x 2 = (18 + 14) x 2 = 64 (m).",
+                "tag": "Chu vi"
+            },
+            {
+                "type": "input",
+                "q": "Một mảnh đất hình vuông có cạnh 6m. Tính diện tích mảnh đất đó (m2)?",
+                "correct": "36",
+                "explanation": "Diện tích hình vuông = Cạnh x Cạnh = 6 x 6 = 36 (m2).",
+                "tag": "Diện tích"
+            },
+            {
+                "type": "input",
+                "q": "Một cái sân hình vuông có cạnh 7m. Tính chu vi cái sân đó (m)?",
+                "correct": "28",
+                "explanation": "Chu vi hình vuông = Cạnh x 4 = 7 x 4 = 28 (m).",
+                "tag": "Chu vi"
+            },
+            {
+                "type": "input",
+                "q": "Một sân tập pickleball hình chữ nhật có chiều dài 15m, chiều rộng 9m. Tính chu vi sân (m)?",
+                "correct": "48",
+                "explanation": "Chu vi hình chữ nhật = (Dài + Rộng) x 2 = (15 + 9) x 2 = 48 (m).",
+                "tag": "Chu vi"
+            },
+            {
+                "type": "input",
+                "q": "Một sân tập pickleball hình chữ nhật có chiều dài 19m, chiều rộng 7m. Tính chu vi sân (m)?",
+                "correct": "52",
+                "explanation": "Chu vi hình chữ nhật = (Dài + Rộng) x 2 = (19 + 7) x 2 = 52 (m).",
+                "tag": "Chu vi"
+            },
+            {
+                "type": "input",
+                "q": "Một mảnh đất hình vuông có cạnh 20m. Tính diện tích mảnh đất đó (m2)?",
+                "correct": "400",
+                "explanation": "Diện tích hình vuông = Cạnh x Cạnh = 20 x 20 = 400 (m2).",
+                "tag": "Diện tích"
+            },
+            {
+                "type": "input",
+                "q": "Một mảnh đất hình vuông có cạnh 11m. Tính diện tích mảnh đất đó (m2)?",
+                "correct": "121",
+                "explanation": "Diện tích hình vuông = Cạnh x Cạnh = 11 x 11 = 121 (m2).",
+                "tag": "Diện tích"
+            },
+            {
+                "type": "input",
+                "q": "Một mảnh đất hình vuông có cạnh 22m. Tính diện tích mảnh đất đó (m2)?",
+                "correct": "484",
+                "explanation": "Diện tích hình vuông = Cạnh x Cạnh = 22 x 22 = 484 (m2).",
+                "tag": "Diện tích"
+            },
+            {
+                "type": "input",
+                "q": "Một cái sân hình vuông có cạnh 12m. Tính chu vi cái sân đó (m)?",
+                "correct": "48",
+                "explanation": "Chu vi hình vuông = Cạnh x 4 = 12 x 4 = 48 (m).",
+                "tag": "Chu vi"
+            },
+            {
+                "type": "input",
+                "q": "Một mảnh đất hình vuông có cạnh 25m. Tính diện tích mảnh đất đó (m2)?",
+                "correct": "625",
+                "explanation": "Diện tích hình vuông = Cạnh x Cạnh = 25 x 25 = 625 (m2).",
+                "tag": "Diện tích"
+            },
+            {
+                "type": "input",
+                "q": "Một sân tập pickleball hình chữ nhật có chiều dài 22m, chiều rộng 13m. Tính chu vi sân (m)?",
+                "correct": "70",
+                "explanation": "Chu vi hình chữ nhật = (Dài + Rộng) x 2 = (22 + 13) x 2 = 70 (m).",
+                "tag": "Chu vi"
+            },
+            {
+                "type": "input",
+                "q": "Một mảnh đất hình vuông có cạnh 25m. Tính diện tích mảnh đất đó (m2)?",
+                "correct": "625",
+                "explanation": "Diện tích hình vuông = Cạnh x Cạnh = 25 x 25 = 625 (m2).",
+                "tag": "Diện tích"
+            },
+            {
+                "type": "input",
+                "q": "Một khu vườn hình chữ nhật (dùng để trồng hoa mộc hương) có chiều dài 18m, chiều rộng 15m. Tính diện tích khu vườn đó (m2)?",
+                "correct": "270",
+                "explanation": "Diện tích hình chữ nhật = Dài x Rộng = 18 x 15 = 270 (m2).",
+                "tag": "Diện tích"
+            }
+        ]
+    },
+    {
+        "id": 6,
+        "title": "Đề 6: Chuyên đề Toán Đố Ứng Dụng",
+        "questions": [
+            {
+                "type": "input",
+                "q": "Một đoạn đường cao tốc dự kiến thi công dài 3400m. Đến nay đã bàn giao được 3240m mặt bằng. Hỏi còn bao nhiêu mét mặt bằng chưa bàn giao?",
+                "correct": "160",
+                "explanation": "Số mét mặt bằng chưa bàn giao là: 3400 - 3240 = 160 (m).",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "input",
+                "q": "Bác nông dân trồng một cây mộc hương. Năm đầu cây cao 120cm, năm thứ hai cây cao thêm 45cm. Hỏi sau hai năm cây cao bao nhiêu xăng-ti-mét?",
+                "correct": "165",
+                "explanation": "Chiều cao của cây sau hai năm là: 120 + 45 = 165 (cm).",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "input",
+                "q": "Cô giáo chia nhóm để làm bài tập, có 7 nhóm học sinh, mỗi nhóm được phát 2 chiếc bút. Hỏi cô giáo đã phát tất cả bao nhiêu chiếc bút?",
+                "correct": "14",
+                "explanation": "Số chiếc bút cô giáo đã phát là: 7 x 2 = 14 (chiếc).",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "input",
+                "q": "Một đội công nhân thi công dự án hầm đường bộ, ngày đầu đào được 125m, ngày thứ hai đào gấp đôi ngày đầu. Hỏi cả hai ngày đào được bao nhiêu mét?",
+                "correct": "375",
+                "explanation": "Ngày thứ hai đào được: 125 x 2 = 250m. Cả hai ngày: 125 + 250 = 375m.",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "input",
+                "q": "Bác nông dân trồng một cây mộc hương. Năm đầu cây cao 120cm, năm thứ hai cây cao thêm 45cm. Hỏi sau hai năm cây cao bao nhiêu xăng-ti-mét?",
+                "correct": "165",
+                "explanation": "Chiều cao của cây sau hai năm là: 120 + 45 = 165 (cm).",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "input",
+                "q": "Một đội công nhân thi công dự án hầm đường bộ, ngày đầu đào được 125m, ngày thứ hai đào gấp đôi ngày đầu. Hỏi cả hai ngày đào được bao nhiêu mét?",
+                "correct": "375",
+                "explanation": "Ngày thứ hai đào được: 125 x 2 = 250m. Cả hai ngày: 125 + 250 = 375m.",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "input",
+                "q": "Cô giáo chia nhóm để làm bài tập, có 7 nhóm học sinh, mỗi nhóm được phát 2 chiếc bút. Hỏi cô giáo đã phát tất cả bao nhiêu chiếc bút?",
+                "correct": "14",
+                "explanation": "Số chiếc bút cô giáo đã phát là: 7 x 2 = 14 (chiếc).",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "input",
+                "q": "Có 8 hộp bóng pickleball, mỗi hộp chứa 4 quả bóng. Người ta mua thêm 15 quả bóng lẻ nữa. Hỏi có tất cả bao nhiêu quả bóng?",
+                "correct": "47",
+                "explanation": "Số bóng trong các hộp là: 8 x 4 = 32 (quả). Tổng số bóng là: 32 + 15 = 47 (quả).",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "input",
+                "q": "Bác nông dân trồng một cây mộc hương. Năm đầu cây cao 120cm, năm thứ hai cây cao thêm 45cm. Hỏi sau hai năm cây cao bao nhiêu xăng-ti-mét?",
+                "correct": "165",
+                "explanation": "Chiều cao của cây sau hai năm là: 120 + 45 = 165 (cm).",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "input",
+                "q": "Có 8 hộp bóng pickleball, mỗi hộp chứa 4 quả bóng. Người ta mua thêm 15 quả bóng lẻ nữa. Hỏi có tất cả bao nhiêu quả bóng?",
+                "correct": "47",
+                "explanation": "Số bóng trong các hộp là: 8 x 4 = 32 (quả). Tổng số bóng là: 32 + 15 = 47 (quả).",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "input",
+                "q": "Bác nông dân trồng một cây mộc hương. Năm đầu cây cao 120cm, năm thứ hai cây cao thêm 45cm. Hỏi sau hai năm cây cao bao nhiêu xăng-ti-mét?",
+                "correct": "165",
+                "explanation": "Chiều cao của cây sau hai năm là: 120 + 45 = 165 (cm).",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "input",
+                "q": "Một đội công nhân thi công dự án hầm đường bộ, ngày đầu đào được 125m, ngày thứ hai đào gấp đôi ngày đầu. Hỏi cả hai ngày đào được bao nhiêu mét?",
+                "correct": "375",
+                "explanation": "Ngày thứ hai đào được: 125 x 2 = 250m. Cả hai ngày: 125 + 250 = 375m.",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "input",
+                "q": "Có 8 hộp bóng pickleball, mỗi hộp chứa 4 quả bóng. Người ta mua thêm 15 quả bóng lẻ nữa. Hỏi có tất cả bao nhiêu quả bóng?",
+                "correct": "47",
+                "explanation": "Số bóng trong các hộp là: 8 x 4 = 32 (quả). Tổng số bóng là: 32 + 15 = 47 (quả).",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "input",
+                "q": "Bác nông dân trồng một cây mộc hương. Năm đầu cây cao 120cm, năm thứ hai cây cao thêm 45cm. Hỏi sau hai năm cây cao bao nhiêu xăng-ti-mét?",
+                "correct": "165",
+                "explanation": "Chiều cao của cây sau hai năm là: 120 + 45 = 165 (cm).",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "input",
+                "q": "Bác nông dân trồng một cây mộc hương. Năm đầu cây cao 120cm, năm thứ hai cây cao thêm 45cm. Hỏi sau hai năm cây cao bao nhiêu xăng-ti-mét?",
+                "correct": "165",
+                "explanation": "Chiều cao của cây sau hai năm là: 120 + 45 = 165 (cm).",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "input",
+                "q": "Một đội công nhân thi công dự án hầm đường bộ, ngày đầu đào được 125m, ngày thứ hai đào gấp đôi ngày đầu. Hỏi cả hai ngày đào được bao nhiêu mét?",
+                "correct": "375",
+                "explanation": "Ngày thứ hai đào được: 125 x 2 = 250m. Cả hai ngày: 125 + 250 = 375m.",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "input",
+                "q": "Có 8 hộp bóng pickleball, mỗi hộp chứa 4 quả bóng. Người ta mua thêm 15 quả bóng lẻ nữa. Hỏi có tất cả bao nhiêu quả bóng?",
+                "correct": "47",
+                "explanation": "Số bóng trong các hộp là: 8 x 4 = 32 (quả). Tổng số bóng là: 32 + 15 = 47 (quả).",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "input",
+                "q": "Một đoạn đường cao tốc dự kiến thi công dài 3400m. Đến nay đã bàn giao được 3240m mặt bằng. Hỏi còn bao nhiêu mét mặt bằng chưa bàn giao?",
+                "correct": "160",
+                "explanation": "Số mét mặt bằng chưa bàn giao là: 3400 - 3240 = 160 (m).",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "input",
+                "q": "Cô giáo chia nhóm để làm bài tập, có 7 nhóm học sinh, mỗi nhóm được phát 2 chiếc bút. Hỏi cô giáo đã phát tất cả bao nhiêu chiếc bút?",
+                "correct": "14",
+                "explanation": "Số chiếc bút cô giáo đã phát là: 7 x 2 = 14 (chiếc).",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "input",
+                "q": "Một đoạn đường cao tốc dự kiến thi công dài 3400m. Đến nay đã bàn giao được 3240m mặt bằng. Hỏi còn bao nhiêu mét mặt bằng chưa bàn giao?",
+                "correct": "160",
+                "explanation": "Số mét mặt bằng chưa bàn giao là: 3400 - 3240 = 160 (m).",
+                "tag": "Toán đố"
+            }
+        ]
+    },
+    {
+        "id": 7,
+        "title": "Đề 7: Chuyên đề Từ Loại (Danh, Động, Tính từ)",
+        "questions": [
+            {
+                "type": "multiple",
+                "q": "Trong câu 'Khung cảnh Sa Pa thật hùng vĩ', từ 'hùng vĩ' là:",
+                "options": [
+                    "Danh từ",
+                    "Động từ",
+                    "Tính từ",
+                    "Quan hệ từ"
+                ],
+                "correct": 2,
+                "explanation": "'Hùng vĩ' miêu tả đặc điểm của khung cảnh, là tính từ.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào sau đây là Tính từ?",
+                "options": [
+                    "Đánh vợt",
+                    "Chạy bộ",
+                    "Thơm ngát",
+                    "Học sinh"
+                ],
+                "correct": 2,
+                "explanation": "Tính từ là từ chỉ đặc điểm, tính chất. 'Thơm ngát' chỉ đặc điểm mùi hương.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào sau đây là Tính từ?",
+                "options": [
+                    "Đánh vợt",
+                    "Chạy bộ",
+                    "Thơm ngát",
+                    "Học sinh"
+                ],
+                "correct": 2,
+                "explanation": "Tính từ là từ chỉ đặc điểm, tính chất. 'Thơm ngát' chỉ đặc điểm mùi hương.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào sau đây là Động từ?",
+                "options": [
+                    "Xinh đẹp",
+                    "Chăm sóc",
+                    "Bông hoa",
+                    "Rực rỡ"
+                ],
+                "correct": 1,
+                "explanation": "Động từ là từ chỉ hoạt động. 'Chăm sóc' là hoạt động.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Trong câu 'Bố em đang tập tạ', từ 'tập' là từ loại gì?",
+                "options": [
+                    "Danh từ",
+                    "Tính từ",
+                    "Động từ",
+                    "Số từ"
+                ],
+                "correct": 2,
+                "explanation": "'Tập' là từ chỉ hoạt động của con người, nên nó là động từ.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Trong câu 'Bố em đang tập tạ', từ 'tập' là từ loại gì?",
+                "options": [
+                    "Danh từ",
+                    "Tính từ",
+                    "Động từ",
+                    "Số từ"
+                ],
+                "correct": 2,
+                "explanation": "'Tập' là từ chỉ hoạt động của con người, nên nó là động từ.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào sau đây là Tính từ?",
+                "options": [
+                    "Đánh vợt",
+                    "Chạy bộ",
+                    "Thơm ngát",
+                    "Học sinh"
+                ],
+                "correct": 2,
+                "explanation": "Tính từ là từ chỉ đặc điểm, tính chất. 'Thơm ngát' chỉ đặc điểm mùi hương.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Trong câu 'Khung cảnh Sa Pa thật hùng vĩ', từ 'hùng vĩ' là:",
+                "options": [
+                    "Danh từ",
+                    "Động từ",
+                    "Tính từ",
+                    "Quan hệ từ"
+                ],
+                "correct": 2,
+                "explanation": "'Hùng vĩ' miêu tả đặc điểm của khung cảnh, là tính từ.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào sau đây là Động từ?",
+                "options": [
+                    "Xinh đẹp",
+                    "Chăm sóc",
+                    "Bông hoa",
+                    "Rực rỡ"
+                ],
+                "correct": 1,
+                "explanation": "Động từ là từ chỉ hoạt động. 'Chăm sóc' là hoạt động.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào sau đây là Danh từ?",
+                "options": [
+                    "Xanh biếc",
+                    "Chạy nhảy",
+                    "Ngôi trường",
+                    "Thân thiện"
+                ],
+                "correct": 2,
+                "explanation": "Danh từ là từ chỉ sự vật. 'Ngôi trường' chỉ sự vật.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Trong câu 'Bố em đang tập tạ', từ 'tập' là từ loại gì?",
+                "options": [
+                    "Danh từ",
+                    "Tính từ",
+                    "Động từ",
+                    "Số từ"
+                ],
+                "correct": 2,
+                "explanation": "'Tập' là từ chỉ hoạt động của con người, nên nó là động từ.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Trong câu 'Khung cảnh Sa Pa thật hùng vĩ', từ 'hùng vĩ' là:",
+                "options": [
+                    "Danh từ",
+                    "Động từ",
+                    "Tính từ",
+                    "Quan hệ từ"
+                ],
+                "correct": 2,
+                "explanation": "'Hùng vĩ' miêu tả đặc điểm của khung cảnh, là tính từ.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào sau đây là Danh từ?",
+                "options": [
+                    "Xanh biếc",
+                    "Chạy nhảy",
+                    "Ngôi trường",
+                    "Thân thiện"
+                ],
+                "correct": 2,
+                "explanation": "Danh từ là từ chỉ sự vật. 'Ngôi trường' chỉ sự vật.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào sau đây là Động từ?",
+                "options": [
+                    "Xinh đẹp",
+                    "Chăm sóc",
+                    "Bông hoa",
+                    "Rực rỡ"
+                ],
+                "correct": 1,
+                "explanation": "Động từ là từ chỉ hoạt động. 'Chăm sóc' là hoạt động.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ 'mộc hương' (tên một loài cây) thuộc từ loại nào?",
+                "options": [
+                    "Danh từ",
+                    "Động từ",
+                    "Tính từ",
+                    "Đại từ"
+                ],
+                "correct": 0,
+                "explanation": "'Mộc hương' là tên gọi của một loài cây, do đó nó là Danh từ.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Trong câu 'Khung cảnh Sa Pa thật hùng vĩ', từ 'hùng vĩ' là:",
+                "options": [
+                    "Danh từ",
+                    "Động từ",
+                    "Tính từ",
+                    "Quan hệ từ"
+                ],
+                "correct": 2,
+                "explanation": "'Hùng vĩ' miêu tả đặc điểm của khung cảnh, là tính từ.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Trong câu 'Bố em đang tập tạ', từ 'tập' là từ loại gì?",
+                "options": [
+                    "Danh từ",
+                    "Tính từ",
+                    "Động từ",
+                    "Số từ"
+                ],
+                "correct": 2,
+                "explanation": "'Tập' là từ chỉ hoạt động của con người, nên nó là động từ.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Trong câu 'Bố em đang tập tạ', từ 'tập' là từ loại gì?",
+                "options": [
+                    "Danh từ",
+                    "Tính từ",
+                    "Động từ",
+                    "Số từ"
+                ],
+                "correct": 2,
+                "explanation": "'Tập' là từ chỉ hoạt động của con người, nên nó là động từ.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ 'mộc hương' (tên một loài cây) thuộc từ loại nào?",
+                "options": [
+                    "Danh từ",
+                    "Động từ",
+                    "Tính từ",
+                    "Đại từ"
+                ],
+                "correct": 0,
+                "explanation": "'Mộc hương' là tên gọi của một loài cây, do đó nó là Danh từ.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào sau đây là Tính từ?",
+                "options": [
+                    "Đánh vợt",
+                    "Chạy bộ",
+                    "Thơm ngát",
+                    "Học sinh"
+                ],
+                "correct": 2,
+                "explanation": "Tính từ là từ chỉ đặc điểm, tính chất. 'Thơm ngát' chỉ đặc điểm mùi hương.",
+                "tag": "Từ loại"
+            }
+        ]
+    },
+    {
+        "id": 8,
+        "title": "Đề 8: Chuyên đề Đồng Nghĩa & Trái Nghĩa",
+        "questions": [
+            {
+                "type": "multiple",
+                "q": "Từ nào đồng nghĩa với 'To lớn'?",
+                "options": [
+                    "Khổng lồ",
+                    "Nhỏ bé",
+                    "Tí hon",
+                    "Xinh xắn"
+                ],
+                "correct": 0,
+                "explanation": "'Khổng lồ' cùng chỉ kích thước rất lớn.",
+                "tag": "Từ đồng nghĩa"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ đồng nghĩa với 'Đất nước' là gì?",
+                "options": [
+                    "Tổ quốc",
+                    "Gia đình",
+                    "Làng xóm",
+                    "Phố phường"
+                ],
+                "correct": 0,
+                "explanation": "'Tổ quốc' đồng nghĩa với 'Đất nước'.",
+                "tag": "Từ đồng nghĩa"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào trái nghĩa với 'Dũng cảm'?",
+                "options": [
+                    "Anh hùng",
+                    "Nhát gan",
+                    "Kiên cường",
+                    "Gan dạ"
+                ],
+                "correct": 1,
+                "explanation": "'Nhát gan' chỉ sự sợ hãi, trái ngược với 'Dũng cảm'.",
+                "tag": "Từ trái nghĩa"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào đồng nghĩa với 'To lớn'?",
+                "options": [
+                    "Khổng lồ",
+                    "Nhỏ bé",
+                    "Tí hon",
+                    "Xinh xắn"
+                ],
+                "correct": 0,
+                "explanation": "'Khổng lồ' cùng chỉ kích thước rất lớn.",
+                "tag": "Từ đồng nghĩa"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào đồng nghĩa với 'To lớn'?",
+                "options": [
+                    "Khổng lồ",
+                    "Nhỏ bé",
+                    "Tí hon",
+                    "Xinh xắn"
+                ],
+                "correct": 0,
+                "explanation": "'Khổng lồ' cùng chỉ kích thước rất lớn.",
+                "tag": "Từ đồng nghĩa"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào đồng nghĩa với từ 'Chăm chỉ'?",
+                "options": [
+                    "Lười biếng",
+                    "Siêng năng",
+                    "Nóng nảy",
+                    "Hiền lành"
+                ],
+                "correct": 1,
+                "explanation": "'Siêng năng' có cùng nghĩa là chịu khó làm việc giống 'chăm chỉ'.",
+                "tag": "Từ đồng nghĩa"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào đồng nghĩa với 'To lớn'?",
+                "options": [
+                    "Khổng lồ",
+                    "Nhỏ bé",
+                    "Tí hon",
+                    "Xinh xắn"
+                ],
+                "correct": 0,
+                "explanation": "'Khổng lồ' cùng chỉ kích thước rất lớn.",
+                "tag": "Từ đồng nghĩa"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào đồng nghĩa với từ 'Chăm chỉ'?",
+                "options": [
+                    "Lười biếng",
+                    "Siêng năng",
+                    "Nóng nảy",
+                    "Hiền lành"
+                ],
+                "correct": 1,
+                "explanation": "'Siêng năng' có cùng nghĩa là chịu khó làm việc giống 'chăm chỉ'.",
+                "tag": "Từ đồng nghĩa"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào đồng nghĩa với từ 'Chăm chỉ'?",
+                "options": [
+                    "Lười biếng",
+                    "Siêng năng",
+                    "Nóng nảy",
+                    "Hiền lành"
+                ],
+                "correct": 1,
+                "explanation": "'Siêng năng' có cùng nghĩa là chịu khó làm việc giống 'chăm chỉ'.",
+                "tag": "Từ đồng nghĩa"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào đồng nghĩa với 'To lớn'?",
+                "options": [
+                    "Khổng lồ",
+                    "Nhỏ bé",
+                    "Tí hon",
+                    "Xinh xắn"
+                ],
+                "correct": 0,
+                "explanation": "'Khổng lồ' cùng chỉ kích thước rất lớn.",
+                "tag": "Từ đồng nghĩa"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào đồng nghĩa với từ 'Chăm chỉ'?",
+                "options": [
+                    "Lười biếng",
+                    "Siêng năng",
+                    "Nóng nảy",
+                    "Hiền lành"
+                ],
+                "correct": 1,
+                "explanation": "'Siêng năng' có cùng nghĩa là chịu khó làm việc giống 'chăm chỉ'.",
+                "tag": "Từ đồng nghĩa"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào trái nghĩa với 'Mở rộng'?",
+                "options": [
+                    "Thu hẹp",
+                    "Kéo dài",
+                    "Phát triển",
+                    "Lan toả"
+                ],
+                "correct": 0,
+                "explanation": "'Thu hẹp' chỉ việc làm cho nhỏ lại, trái nghĩa với làm to ra của 'Mở rộng'.",
+                "tag": "Từ trái nghĩa"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ đồng nghĩa với 'Đất nước' là gì?",
+                "options": [
+                    "Tổ quốc",
+                    "Gia đình",
+                    "Làng xóm",
+                    "Phố phường"
+                ],
+                "correct": 0,
+                "explanation": "'Tổ quốc' đồng nghĩa với 'Đất nước'.",
+                "tag": "Từ đồng nghĩa"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ đồng nghĩa với 'Đất nước' là gì?",
+                "options": [
+                    "Tổ quốc",
+                    "Gia đình",
+                    "Làng xóm",
+                    "Phố phường"
+                ],
+                "correct": 0,
+                "explanation": "'Tổ quốc' đồng nghĩa với 'Đất nước'.",
+                "tag": "Từ đồng nghĩa"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào đồng nghĩa với từ 'Chăm chỉ'?",
+                "options": [
+                    "Lười biếng",
+                    "Siêng năng",
+                    "Nóng nảy",
+                    "Hiền lành"
+                ],
+                "correct": 1,
+                "explanation": "'Siêng năng' có cùng nghĩa là chịu khó làm việc giống 'chăm chỉ'.",
+                "tag": "Từ đồng nghĩa"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ đồng nghĩa với 'Đất nước' là gì?",
+                "options": [
+                    "Tổ quốc",
+                    "Gia đình",
+                    "Làng xóm",
+                    "Phố phường"
+                ],
+                "correct": 0,
+                "explanation": "'Tổ quốc' đồng nghĩa với 'Đất nước'.",
+                "tag": "Từ đồng nghĩa"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào trái nghĩa với 'Mở rộng'?",
+                "options": [
+                    "Thu hẹp",
+                    "Kéo dài",
+                    "Phát triển",
+                    "Lan toả"
+                ],
+                "correct": 0,
+                "explanation": "'Thu hẹp' chỉ việc làm cho nhỏ lại, trái nghĩa với làm to ra của 'Mở rộng'.",
+                "tag": "Từ trái nghĩa"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào đồng nghĩa với 'To lớn'?",
+                "options": [
+                    "Khổng lồ",
+                    "Nhỏ bé",
+                    "Tí hon",
+                    "Xinh xắn"
+                ],
+                "correct": 0,
+                "explanation": "'Khổng lồ' cùng chỉ kích thước rất lớn.",
+                "tag": "Từ đồng nghĩa"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào trái nghĩa với 'Dũng cảm'?",
+                "options": [
+                    "Anh hùng",
+                    "Nhát gan",
+                    "Kiên cường",
+                    "Gan dạ"
+                ],
+                "correct": 1,
+                "explanation": "'Nhát gan' chỉ sự sợ hãi, trái ngược với 'Dũng cảm'.",
+                "tag": "Từ trái nghĩa"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào trái nghĩa với 'Mở rộng'?",
+                "options": [
+                    "Thu hẹp",
+                    "Kéo dài",
+                    "Phát triển",
+                    "Lan toả"
+                ],
+                "correct": 0,
+                "explanation": "'Thu hẹp' chỉ việc làm cho nhỏ lại, trái nghĩa với làm to ra của 'Mở rộng'.",
+                "tag": "Từ trái nghĩa"
+            }
+        ]
+    },
+    {
+        "id": 9,
+        "title": "Đề 9: Chuyên đề So Sánh & Nhân Hoá",
+        "questions": [
+            {
+                "type": "multiple",
+                "q": "Câu 'Ông mặt trời đạp xe qua đỉnh núi' sử dụng biện pháp tu từ nào?",
+                "options": [
+                    "So sánh",
+                    "Nhân hoá",
+                    "Nói quá",
+                    "Đảo ngữ"
+                ],
+                "correct": 1,
+                "explanation": "Gán hành động 'đạp xe' của con người cho mặt trời là nhân hoá.",
+                "tag": "Nhân hoá"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu nào dưới đây có nhân hoá?",
+                "options": [
+                    "Bông hoa rất đẹp.",
+                    "Chị ong nâu đang bay đi lấy mật.",
+                    "Trời hôm nay nắng to.",
+                    "Em đang học bài."
+                ],
+                "correct": 1,
+                "explanation": "Gọi ong bằng 'chị' - từ ngữ vốn dùng gọi người.",
+                "tag": "Nhân hoá"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu nào dưới đây có nhân hoá?",
+                "options": [
+                    "Bông hoa rất đẹp.",
+                    "Chị ong nâu đang bay đi lấy mật.",
+                    "Trời hôm nay nắng to.",
+                    "Em đang học bài."
+                ],
+                "correct": 1,
+                "explanation": "Gọi ong bằng 'chị' - từ ngữ vốn dùng gọi người.",
+                "tag": "Nhân hoá"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Ông mặt trời đạp xe qua đỉnh núi' sử dụng biện pháp tu từ nào?",
+                "options": [
+                    "So sánh",
+                    "Nhân hoá",
+                    "Nói quá",
+                    "Đảo ngữ"
+                ],
+                "correct": 1,
+                "explanation": "Gán hành động 'đạp xe' của con người cho mặt trời là nhân hoá.",
+                "tag": "Nhân hoá"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Trẻ em như búp trên cành' sử dụng biện pháp tu từ nào?",
+                "options": [
+                    "Nhân hoá",
+                    "So sánh",
+                    "Điệp từ",
+                    "Ẩn dụ"
+                ],
+                "correct": 1,
+                "explanation": "Có từ 'như' để so sánh trẻ em với búp trên cành.",
+                "tag": "So sánh"
+            },
+            {
+                "type": "multiple",
+                "q": "Tìm hình ảnh so sánh trong câu: 'Mắt chim bồ câu tròn xoe như hạt nhãn.'",
+                "options": [
+                    "Mắt chim bồ câu",
+                    "tròn xoe",
+                    "như hạt nhãn",
+                    "Mắt chim bồ câu tròn xoe như hạt nhãn"
+                ],
+                "correct": 2,
+                "explanation": "Cụm 'như hạt nhãn' là hình ảnh được dùng để so sánh với đôi mắt.",
+                "tag": "So sánh"
+            },
+            {
+                "type": "multiple",
+                "q": "Tìm hình ảnh so sánh trong câu: 'Mắt chim bồ câu tròn xoe như hạt nhãn.'",
+                "options": [
+                    "Mắt chim bồ câu",
+                    "tròn xoe",
+                    "như hạt nhãn",
+                    "Mắt chim bồ câu tròn xoe như hạt nhãn"
+                ],
+                "correct": 2,
+                "explanation": "Cụm 'như hạt nhãn' là hình ảnh được dùng để so sánh với đôi mắt.",
+                "tag": "So sánh"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Trẻ em như búp trên cành' sử dụng biện pháp tu từ nào?",
+                "options": [
+                    "Nhân hoá",
+                    "So sánh",
+                    "Điệp từ",
+                    "Ẩn dụ"
+                ],
+                "correct": 1,
+                "explanation": "Có từ 'như' để so sánh trẻ em với búp trên cành.",
+                "tag": "So sánh"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Ông mặt trời đạp xe qua đỉnh núi' sử dụng biện pháp tu từ nào?",
+                "options": [
+                    "So sánh",
+                    "Nhân hoá",
+                    "Nói quá",
+                    "Đảo ngữ"
+                ],
+                "correct": 1,
+                "explanation": "Gán hành động 'đạp xe' của con người cho mặt trời là nhân hoá.",
+                "tag": "Nhân hoá"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Trẻ em như búp trên cành' sử dụng biện pháp tu từ nào?",
+                "options": [
+                    "Nhân hoá",
+                    "So sánh",
+                    "Điệp từ",
+                    "Ẩn dụ"
+                ],
+                "correct": 1,
+                "explanation": "Có từ 'như' để so sánh trẻ em với búp trên cành.",
+                "tag": "So sánh"
+            },
+            {
+                "type": "multiple",
+                "q": "Tìm hình ảnh so sánh trong câu: 'Mắt chim bồ câu tròn xoe như hạt nhãn.'",
+                "options": [
+                    "Mắt chim bồ câu",
+                    "tròn xoe",
+                    "như hạt nhãn",
+                    "Mắt chim bồ câu tròn xoe như hạt nhãn"
+                ],
+                "correct": 2,
+                "explanation": "Cụm 'như hạt nhãn' là hình ảnh được dùng để so sánh với đôi mắt.",
+                "tag": "So sánh"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Ông mặt trời đạp xe qua đỉnh núi' sử dụng biện pháp tu từ nào?",
+                "options": [
+                    "So sánh",
+                    "Nhân hoá",
+                    "Nói quá",
+                    "Đảo ngữ"
+                ],
+                "correct": 1,
+                "explanation": "Gán hành động 'đạp xe' của con người cho mặt trời là nhân hoá.",
+                "tag": "Nhân hoá"
+            },
+            {
+                "type": "multiple",
+                "q": "Tìm hình ảnh so sánh trong câu: 'Mắt chim bồ câu tròn xoe như hạt nhãn.'",
+                "options": [
+                    "Mắt chim bồ câu",
+                    "tròn xoe",
+                    "như hạt nhãn",
+                    "Mắt chim bồ câu tròn xoe như hạt nhãn"
+                ],
+                "correct": 2,
+                "explanation": "Cụm 'như hạt nhãn' là hình ảnh được dùng để so sánh với đôi mắt.",
+                "tag": "So sánh"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Trẻ em như búp trên cành' sử dụng biện pháp tu từ nào?",
+                "options": [
+                    "Nhân hoá",
+                    "So sánh",
+                    "Điệp từ",
+                    "Ẩn dụ"
+                ],
+                "correct": 1,
+                "explanation": "Có từ 'như' để so sánh trẻ em với búp trên cành.",
+                "tag": "So sánh"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Ông mặt trời đạp xe qua đỉnh núi' sử dụng biện pháp tu từ nào?",
+                "options": [
+                    "So sánh",
+                    "Nhân hoá",
+                    "Nói quá",
+                    "Đảo ngữ"
+                ],
+                "correct": 1,
+                "explanation": "Gán hành động 'đạp xe' của con người cho mặt trời là nhân hoá.",
+                "tag": "Nhân hoá"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Ông mặt trời đạp xe qua đỉnh núi' sử dụng biện pháp tu từ nào?",
+                "options": [
+                    "So sánh",
+                    "Nhân hoá",
+                    "Nói quá",
+                    "Đảo ngữ"
+                ],
+                "correct": 1,
+                "explanation": "Gán hành động 'đạp xe' của con người cho mặt trời là nhân hoá.",
+                "tag": "Nhân hoá"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu nào dưới đây có nhân hoá?",
+                "options": [
+                    "Bông hoa rất đẹp.",
+                    "Chị ong nâu đang bay đi lấy mật.",
+                    "Trời hôm nay nắng to.",
+                    "Em đang học bài."
+                ],
+                "correct": 1,
+                "explanation": "Gọi ong bằng 'chị' - từ ngữ vốn dùng gọi người.",
+                "tag": "Nhân hoá"
+            },
+            {
+                "type": "multiple",
+                "q": "Tìm hình ảnh so sánh trong câu: 'Mắt chim bồ câu tròn xoe như hạt nhãn.'",
+                "options": [
+                    "Mắt chim bồ câu",
+                    "tròn xoe",
+                    "như hạt nhãn",
+                    "Mắt chim bồ câu tròn xoe như hạt nhãn"
+                ],
+                "correct": 2,
+                "explanation": "Cụm 'như hạt nhãn' là hình ảnh được dùng để so sánh với đôi mắt.",
+                "tag": "So sánh"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu nào dưới đây có nhân hoá?",
+                "options": [
+                    "Bông hoa rất đẹp.",
+                    "Chị ong nâu đang bay đi lấy mật.",
+                    "Trời hôm nay nắng to.",
+                    "Em đang học bài."
+                ],
+                "correct": 1,
+                "explanation": "Gọi ong bằng 'chị' - từ ngữ vốn dùng gọi người.",
+                "tag": "Nhân hoá"
+            },
+            {
+                "type": "multiple",
+                "q": "Tìm hình ảnh so sánh trong câu: 'Mắt chim bồ câu tròn xoe như hạt nhãn.'",
+                "options": [
+                    "Mắt chim bồ câu",
+                    "tròn xoe",
+                    "như hạt nhãn",
+                    "Mắt chim bồ câu tròn xoe như hạt nhãn"
+                ],
+                "correct": 2,
+                "explanation": "Cụm 'như hạt nhãn' là hình ảnh được dùng để so sánh với đôi mắt.",
+                "tag": "So sánh"
+            }
+        ]
+    },
+    {
+        "id": 10,
+        "title": "Đề 10: Chuyên đề Kiểu Câu & Dấu Câu",
+        "questions": [
+            {
+                "type": "multiple",
+                "q": "Bộ phận trả lời câu hỏi 'Ở đâu?' trong câu 'Trên cành cây, chim hót líu lo.' là:",
+                "options": [
+                    "Trên cành cây",
+                    "chim",
+                    "hót líu lo",
+                    "chim hót"
+                ],
+                "correct": 0,
+                "explanation": "Cụm từ chỉ địa điểm, vị trí là 'Trên cành cây'.",
+                "tag": "Ngữ pháp"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Nam đang đá bóng ngoài sân.' thuộc mẫu câu nào?",
+                "options": [
+                    "Ai là gì?",
+                    "Ai làm gì?",
+                    "Ai thế nào?",
+                    "Câu khiến"
+                ],
+                "correct": 1,
+                "explanation": "'đang đá bóng' chỉ hoạt động, nên là mẫu câu Ai làm gì?.",
+                "tag": "Kiểu câu"
+            },
+            {
+                "type": "multiple",
+                "q": "Bộ phận trả lời câu hỏi 'Ở đâu?' trong câu 'Trên cành cây, chim hót líu lo.' là:",
+                "options": [
+                    "Trên cành cây",
+                    "chim",
+                    "hót líu lo",
+                    "chim hót"
+                ],
+                "correct": 0,
+                "explanation": "Cụm từ chỉ địa điểm, vị trí là 'Trên cành cây'.",
+                "tag": "Ngữ pháp"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Nam đang đá bóng ngoài sân.' thuộc mẫu câu nào?",
+                "options": [
+                    "Ai là gì?",
+                    "Ai làm gì?",
+                    "Ai thế nào?",
+                    "Câu khiến"
+                ],
+                "correct": 1,
+                "explanation": "'đang đá bóng' chỉ hoạt động, nên là mẫu câu Ai làm gì?.",
+                "tag": "Kiểu câu"
+            },
+            {
+                "type": "multiple",
+                "q": "Dấu ngoặc kép dùng để làm gì?",
+                "options": [
+                    "Kết thúc câu",
+                    "Đánh dấu lời nói trực tiếp",
+                    "Ngăn cách các từ",
+                    "Chỉ sự liệt kê"
+                ],
+                "correct": 1,
+                "explanation": "Dấu ngoặc kép được dùng để trích dẫn lời nói trực tiếp hoặc một từ dùng với ý nghĩa đặc biệt.",
+                "tag": "Dấu câu"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Cậu hãy làm bài tập đi!' là loại câu gì?",
+                "options": [
+                    "Câu kể",
+                    "Câu hỏi",
+                    "Câu khiến",
+                    "Câu cảm"
+                ],
+                "correct": 2,
+                "explanation": "Câu có từ 'hãy', 'đi' dùng để yêu cầu, nhắc nhở là câu khiến.",
+                "tag": "Kiểu câu"
+            },
+            {
+                "type": "multiple",
+                "q": "Dấu ngoặc kép dùng để làm gì?",
+                "options": [
+                    "Kết thúc câu",
+                    "Đánh dấu lời nói trực tiếp",
+                    "Ngăn cách các từ",
+                    "Chỉ sự liệt kê"
+                ],
+                "correct": 1,
+                "explanation": "Dấu ngoặc kép được dùng để trích dẫn lời nói trực tiếp hoặc một từ dùng với ý nghĩa đặc biệt.",
+                "tag": "Dấu câu"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Nam đang đá bóng ngoài sân.' thuộc mẫu câu nào?",
+                "options": [
+                    "Ai là gì?",
+                    "Ai làm gì?",
+                    "Ai thế nào?",
+                    "Câu khiến"
+                ],
+                "correct": 1,
+                "explanation": "'đang đá bóng' chỉ hoạt động, nên là mẫu câu Ai làm gì?.",
+                "tag": "Kiểu câu"
+            },
+            {
+                "type": "multiple",
+                "q": "Dấu ngoặc kép dùng để làm gì?",
+                "options": [
+                    "Kết thúc câu",
+                    "Đánh dấu lời nói trực tiếp",
+                    "Ngăn cách các từ",
+                    "Chỉ sự liệt kê"
+                ],
+                "correct": 1,
+                "explanation": "Dấu ngoặc kép được dùng để trích dẫn lời nói trực tiếp hoặc một từ dùng với ý nghĩa đặc biệt.",
+                "tag": "Dấu câu"
+            },
+            {
+                "type": "multiple",
+                "q": "Bộ phận trả lời câu hỏi 'Ở đâu?' trong câu 'Trên cành cây, chim hót líu lo.' là:",
+                "options": [
+                    "Trên cành cây",
+                    "chim",
+                    "hót líu lo",
+                    "chim hót"
+                ],
+                "correct": 0,
+                "explanation": "Cụm từ chỉ địa điểm, vị trí là 'Trên cành cây'.",
+                "tag": "Ngữ pháp"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Cậu hãy làm bài tập đi!' là loại câu gì?",
+                "options": [
+                    "Câu kể",
+                    "Câu hỏi",
+                    "Câu khiến",
+                    "Câu cảm"
+                ],
+                "correct": 2,
+                "explanation": "Câu có từ 'hãy', 'đi' dùng để yêu cầu, nhắc nhở là câu khiến.",
+                "tag": "Kiểu câu"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Cậu hãy làm bài tập đi!' là loại câu gì?",
+                "options": [
+                    "Câu kể",
+                    "Câu hỏi",
+                    "Câu khiến",
+                    "Câu cảm"
+                ],
+                "correct": 2,
+                "explanation": "Câu có từ 'hãy', 'đi' dùng để yêu cầu, nhắc nhở là câu khiến.",
+                "tag": "Kiểu câu"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Cậu hãy làm bài tập đi!' là loại câu gì?",
+                "options": [
+                    "Câu kể",
+                    "Câu hỏi",
+                    "Câu khiến",
+                    "Câu cảm"
+                ],
+                "correct": 2,
+                "explanation": "Câu có từ 'hãy', 'đi' dùng để yêu cầu, nhắc nhở là câu khiến.",
+                "tag": "Kiểu câu"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Nam đang đá bóng ngoài sân.' thuộc mẫu câu nào?",
+                "options": [
+                    "Ai là gì?",
+                    "Ai làm gì?",
+                    "Ai thế nào?",
+                    "Câu khiến"
+                ],
+                "correct": 1,
+                "explanation": "'đang đá bóng' chỉ hoạt động, nên là mẫu câu Ai làm gì?.",
+                "tag": "Kiểu câu"
+            },
+            {
+                "type": "multiple",
+                "q": "Bộ phận trả lời câu hỏi 'Ở đâu?' trong câu 'Trên cành cây, chim hót líu lo.' là:",
+                "options": [
+                    "Trên cành cây",
+                    "chim",
+                    "hót líu lo",
+                    "chim hót"
+                ],
+                "correct": 0,
+                "explanation": "Cụm từ chỉ địa điểm, vị trí là 'Trên cành cây'.",
+                "tag": "Ngữ pháp"
+            },
+            {
+                "type": "multiple",
+                "q": "Dấu ngoặc kép dùng để làm gì?",
+                "options": [
+                    "Kết thúc câu",
+                    "Đánh dấu lời nói trực tiếp",
+                    "Ngăn cách các từ",
+                    "Chỉ sự liệt kê"
+                ],
+                "correct": 1,
+                "explanation": "Dấu ngoặc kép được dùng để trích dẫn lời nói trực tiếp hoặc một từ dùng với ý nghĩa đặc biệt.",
+                "tag": "Dấu câu"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Nam đang đá bóng ngoài sân.' thuộc mẫu câu nào?",
+                "options": [
+                    "Ai là gì?",
+                    "Ai làm gì?",
+                    "Ai thế nào?",
+                    "Câu khiến"
+                ],
+                "correct": 1,
+                "explanation": "'đang đá bóng' chỉ hoạt động, nên là mẫu câu Ai làm gì?.",
+                "tag": "Kiểu câu"
+            },
+            {
+                "type": "multiple",
+                "q": "Bộ phận trả lời câu hỏi 'Ở đâu?' trong câu 'Trên cành cây, chim hót líu lo.' là:",
+                "options": [
+                    "Trên cành cây",
+                    "chim",
+                    "hót líu lo",
+                    "chim hót"
+                ],
+                "correct": 0,
+                "explanation": "Cụm từ chỉ địa điểm, vị trí là 'Trên cành cây'.",
+                "tag": "Ngữ pháp"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Nam đang đá bóng ngoài sân.' thuộc mẫu câu nào?",
+                "options": [
+                    "Ai là gì?",
+                    "Ai làm gì?",
+                    "Ai thế nào?",
+                    "Câu khiến"
+                ],
+                "correct": 1,
+                "explanation": "'đang đá bóng' chỉ hoạt động, nên là mẫu câu Ai làm gì?.",
+                "tag": "Kiểu câu"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Cậu hãy làm bài tập đi!' là loại câu gì?",
+                "options": [
+                    "Câu kể",
+                    "Câu hỏi",
+                    "Câu khiến",
+                    "Câu cảm"
+                ],
+                "correct": 2,
+                "explanation": "Câu có từ 'hãy', 'đi' dùng để yêu cầu, nhắc nhở là câu khiến.",
+                "tag": "Kiểu câu"
+            }
+        ]
+    },
+    {
+        "id": 11,
+        "title": "Đề 11: Ôn Tập Tổng Hợp Toán & Tiếng Việt",
+        "questions": [
+            {
+                "type": "multiple",
+                "q": "Câu 'Cậu hãy làm bài tập đi!' là loại câu gì?",
+                "options": [
+                    "Câu kể",
+                    "Câu hỏi",
+                    "Câu khiến",
+                    "Câu cảm"
+                ],
+                "correct": 2,
+                "explanation": "Câu có từ 'hãy', 'đi' dùng để yêu cầu, nhắc nhở là câu khiến.",
+                "tag": "Kiểu câu"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào trái nghĩa với 'Dũng cảm'?",
+                "options": [
+                    "Anh hùng",
+                    "Nhát gan",
+                    "Kiên cường",
+                    "Gan dạ"
+                ],
+                "correct": 1,
+                "explanation": "'Nhát gan' chỉ sự sợ hãi, trái ngược với 'Dũng cảm'.",
+                "tag": "Từ trái nghĩa"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Ông mặt trời đạp xe qua đỉnh núi' sử dụng biện pháp tu từ nào?",
+                "options": [
+                    "So sánh",
+                    "Nhân hoá",
+                    "Nói quá",
+                    "Đảo ngữ"
+                ],
+                "correct": 1,
+                "explanation": "Gán hành động 'đạp xe' của con người cho mặt trời là nhân hoá.",
+                "tag": "Nhân hoá"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào sau đây là Danh từ?",
+                "options": [
+                    "Xanh biếc",
+                    "Chạy nhảy",
+                    "Ngôi trường",
+                    "Thân thiện"
+                ],
+                "correct": 2,
+                "explanation": "Danh từ là từ chỉ sự vật. 'Ngôi trường' chỉ sự vật.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 733 x 98 = ?",
+                "correct": "71834",
+                "explanation": "Thực hiện phép nhân: 733 x 98 = 71834.",
+                "tag": "Phép nhân"
+            },
+            {
+                "type": "multiple",
+                "q": "Bộ phận trả lời câu hỏi 'Ở đâu?' trong câu 'Trên cành cây, chim hót líu lo.' là:",
+                "options": [
+                    "Trên cành cây",
+                    "chim",
+                    "hót líu lo",
+                    "chim hót"
+                ],
+                "correct": 0,
+                "explanation": "Cụm từ chỉ địa điểm, vị trí là 'Trên cành cây'.",
+                "tag": "Ngữ pháp"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 981, 218, 375, 674",
+                "correct": "562",
+                "explanation": "Tổng các số là 2248. Trung bình cộng là: 2248 : 4 = 562.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 38459 + 38161 = ?",
+                "correct": "76620",
+                "explanation": "Thực hiện phép cộng: 38459 + 38161 = 76620.",
+                "tag": "Phép cộng"
+            },
+            {
+                "type": "input",
+                "q": "Một đoạn đường cao tốc dự kiến thi công dài 3400m. Đến nay đã bàn giao được 3240m mặt bằng. Hỏi còn bao nhiêu mét mặt bằng chưa bàn giao?",
+                "correct": "160",
+                "explanation": "Số mét mặt bằng chưa bàn giao là: 3400 - 3240 = 160 (m).",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "input",
+                "q": "Một đoạn đường cao tốc dự kiến thi công dài 3400m. Đến nay đã bàn giao được 3240m mặt bằng. Hỏi còn bao nhiêu mét mặt bằng chưa bàn giao?",
+                "correct": "160",
+                "explanation": "Số mét mặt bằng chưa bàn giao là: 3400 - 3240 = 160 (m).",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "multiple",
+                "q": "Tìm hình ảnh so sánh trong câu: 'Mắt chim bồ câu tròn xoe như hạt nhãn.'",
+                "options": [
+                    "Mắt chim bồ câu",
+                    "tròn xoe",
+                    "như hạt nhãn",
+                    "Mắt chim bồ câu tròn xoe như hạt nhãn"
+                ],
+                "correct": 2,
+                "explanation": "Cụm 'như hạt nhãn' là hình ảnh được dùng để so sánh với đôi mắt.",
+                "tag": "So sánh"
+            },
+            {
+                "type": "input",
+                "q": "Một mảnh đất hình vuông có cạnh 6m. Tính diện tích mảnh đất đó (m2)?",
+                "correct": "36",
+                "explanation": "Diện tích hình vuông = Cạnh x Cạnh = 6 x 6 = 36 (m2).",
+                "tag": "Diện tích"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ đồng nghĩa với 'Đất nước' là gì?",
+                "options": [
+                    "Tổ quốc",
+                    "Gia đình",
+                    "Làng xóm",
+                    "Phố phường"
+                ],
+                "correct": 0,
+                "explanation": "'Tổ quốc' đồng nghĩa với 'Đất nước'.",
+                "tag": "Từ đồng nghĩa"
+            },
+            {
+                "type": "multiple",
+                "q": "Trong câu 'Khung cảnh Sa Pa thật hùng vĩ', từ 'hùng vĩ' là:",
+                "options": [
+                    "Danh từ",
+                    "Động từ",
+                    "Tính từ",
+                    "Quan hệ từ"
+                ],
+                "correct": 2,
+                "explanation": "'Hùng vĩ' miêu tả đặc điểm của khung cảnh, là tính từ.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 34300 + 51671 = ?",
+                "correct": "85971",
+                "explanation": "Thực hiện phép cộng: 34300 + 51671 = 85971.",
+                "tag": "Phép cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 103, 637, 545, 427",
+                "correct": "428",
+                "explanation": "Tổng các số là 1712. Trung bình cộng là: 1712 : 4 = 428.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 5691 x 8 = ?",
+                "correct": "45528",
+                "explanation": "Thực hiện phép nhân: 5691 x 8 = 45528.",
+                "tag": "Phép nhân"
+            },
+            {
+                "type": "input",
+                "q": "Một khu vườn hình chữ nhật (dùng để trồng hoa mộc hương) có chiều dài 29m, chiều rộng 16m. Tính diện tích khu vườn đó (m2)?",
+                "correct": "464",
+                "explanation": "Diện tích hình chữ nhật = Dài x Rộng = 29 x 16 = 464 (m2).",
+                "tag": "Diện tích"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào sau đây là Động từ?",
+                "options": [
+                    "Xinh đẹp",
+                    "Chăm sóc",
+                    "Bông hoa",
+                    "Rực rỡ"
+                ],
+                "correct": 1,
+                "explanation": "Động từ là từ chỉ hoạt động. 'Chăm sóc' là hoạt động.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Trong câu 'Khung cảnh Sa Pa thật hùng vĩ', từ 'hùng vĩ' là:",
+                "options": [
+                    "Danh từ",
+                    "Động từ",
+                    "Tính từ",
+                    "Quan hệ từ"
+                ],
+                "correct": 2,
+                "explanation": "'Hùng vĩ' miêu tả đặc điểm của khung cảnh, là tính từ.",
+                "tag": "Từ loại"
+            }
+        ]
+    },
+    {
+        "id": 12,
+        "title": "Đề 12: Ôn Tập Tổng Hợp Toán & Tiếng Việt",
+        "questions": [
+            {
+                "type": "input",
+                "q": "Tính kết quả: 779 x 75 = ?",
+                "correct": "58425",
+                "explanation": "Thực hiện phép nhân: 779 x 75 = 58425.",
+                "tag": "Phép nhân"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 12086 + 49368 = ?",
+                "correct": "61454",
+                "explanation": "Thực hiện phép cộng: 12086 + 49368 = 61454.",
+                "tag": "Phép cộng"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Cậu hãy làm bài tập đi!' là loại câu gì?",
+                "options": [
+                    "Câu kể",
+                    "Câu hỏi",
+                    "Câu khiến",
+                    "Câu cảm"
+                ],
+                "correct": 2,
+                "explanation": "Câu có từ 'hãy', 'đi' dùng để yêu cầu, nhắc nhở là câu khiến.",
+                "tag": "Kiểu câu"
+            },
+            {
+                "type": "multiple",
+                "q": "Tìm hình ảnh so sánh trong câu: 'Mắt chim bồ câu tròn xoe như hạt nhãn.'",
+                "options": [
+                    "Mắt chim bồ câu",
+                    "tròn xoe",
+                    "như hạt nhãn",
+                    "Mắt chim bồ câu tròn xoe như hạt nhãn"
+                ],
+                "correct": 2,
+                "explanation": "Cụm 'như hạt nhãn' là hình ảnh được dùng để so sánh với đôi mắt.",
+                "tag": "So sánh"
+            },
+            {
+                "type": "multiple",
+                "q": "Trong câu 'Bố em đang tập tạ', từ 'tập' là từ loại gì?",
+                "options": [
+                    "Danh từ",
+                    "Tính từ",
+                    "Động từ",
+                    "Số từ"
+                ],
+                "correct": 2,
+                "explanation": "'Tập' là từ chỉ hoạt động của con người, nên nó là động từ.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu nào dưới đây có nhân hoá?",
+                "options": [
+                    "Bông hoa rất đẹp.",
+                    "Chị ong nâu đang bay đi lấy mật.",
+                    "Trời hôm nay nắng to.",
+                    "Em đang học bài."
+                ],
+                "correct": 1,
+                "explanation": "Gọi ong bằng 'chị' - từ ngữ vốn dùng gọi người.",
+                "tag": "Nhân hoá"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Trẻ em như búp trên cành' sử dụng biện pháp tu từ nào?",
+                "options": [
+                    "Nhân hoá",
+                    "So sánh",
+                    "Điệp từ",
+                    "Ẩn dụ"
+                ],
+                "correct": 1,
+                "explanation": "Có từ 'như' để so sánh trẻ em với búp trên cành.",
+                "tag": "So sánh"
+            },
+            {
+                "type": "multiple",
+                "q": "Trong câu 'Bố em đang tập tạ', từ 'tập' là từ loại gì?",
+                "options": [
+                    "Danh từ",
+                    "Tính từ",
+                    "Động từ",
+                    "Số từ"
+                ],
+                "correct": 2,
+                "explanation": "'Tập' là từ chỉ hoạt động của con người, nên nó là động từ.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 4083 x 7 = ?",
+                "correct": "28581",
+                "explanation": "Thực hiện phép nhân: 4083 x 7 = 28581.",
+                "tag": "Phép nhân"
+            },
+            {
+                "type": "input",
+                "q": "Một sân tập pickleball hình chữ nhật có chiều dài 20m, chiều rộng 17m. Tính chu vi sân (m)?",
+                "correct": "74",
+                "explanation": "Chu vi hình chữ nhật = (Dài + Rộng) x 2 = (20 + 17) x 2 = 74 (m).",
+                "tag": "Chu vi"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Nam đang đá bóng ngoài sân.' thuộc mẫu câu nào?",
+                "options": [
+                    "Ai là gì?",
+                    "Ai làm gì?",
+                    "Ai thế nào?",
+                    "Câu khiến"
+                ],
+                "correct": 1,
+                "explanation": "'đang đá bóng' chỉ hoạt động, nên là mẫu câu Ai làm gì?.",
+                "tag": "Kiểu câu"
+            },
+            {
+                "type": "input",
+                "q": "Một khu vườn hình chữ nhật (dùng để trồng hoa mộc hương) có chiều dài 10m, chiều rộng 5m. Tính diện tích khu vườn đó (m2)?",
+                "correct": "50",
+                "explanation": "Diện tích hình chữ nhật = Dài x Rộng = 10 x 5 = 50 (m2).",
+                "tag": "Diện tích"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 872, 637, 873",
+                "correct": "794",
+                "explanation": "Tổng các số là 2382. Trung bình cộng là: 2382 : 3 = 794.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 24079 + 7953 = ?",
+                "correct": "32032",
+                "explanation": "Thực hiện phép cộng: 24079 + 7953 = 32032.",
+                "tag": "Phép cộng"
+            },
+            {
+                "type": "multiple",
+                "q": "Trong câu 'Khung cảnh Sa Pa thật hùng vĩ', từ 'hùng vĩ' là:",
+                "options": [
+                    "Danh từ",
+                    "Động từ",
+                    "Tính từ",
+                    "Quan hệ từ"
+                ],
+                "correct": 2,
+                "explanation": "'Hùng vĩ' miêu tả đặc điểm của khung cảnh, là tính từ.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 731, 754, 618, 245",
+                "correct": "587",
+                "explanation": "Tổng các số là 2348. Trung bình cộng là: 2348 : 4 = 587.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Trẻ em như búp trên cành' sử dụng biện pháp tu từ nào?",
+                "options": [
+                    "Nhân hoá",
+                    "So sánh",
+                    "Điệp từ",
+                    "Ẩn dụ"
+                ],
+                "correct": 1,
+                "explanation": "Có từ 'như' để so sánh trẻ em với búp trên cành.",
+                "tag": "So sánh"
+            },
+            {
+                "type": "input",
+                "q": "Có 8 hộp bóng pickleball, mỗi hộp chứa 4 quả bóng. Người ta mua thêm 15 quả bóng lẻ nữa. Hỏi có tất cả bao nhiêu quả bóng?",
+                "correct": "47",
+                "explanation": "Số bóng trong các hộp là: 8 x 4 = 32 (quả). Tổng số bóng là: 32 + 15 = 47 (quả).",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Ông mặt trời đạp xe qua đỉnh núi' sử dụng biện pháp tu từ nào?",
+                "options": [
+                    "So sánh",
+                    "Nhân hoá",
+                    "Nói quá",
+                    "Đảo ngữ"
+                ],
+                "correct": 1,
+                "explanation": "Gán hành động 'đạp xe' của con người cho mặt trời là nhân hoá.",
+                "tag": "Nhân hoá"
+            },
+            {
+                "type": "input",
+                "q": "Một đội công nhân thi công dự án hầm đường bộ, ngày đầu đào được 125m, ngày thứ hai đào gấp đôi ngày đầu. Hỏi cả hai ngày đào được bao nhiêu mét?",
+                "correct": "375",
+                "explanation": "Ngày thứ hai đào được: 125 x 2 = 250m. Cả hai ngày: 125 + 250 = 375m.",
+                "tag": "Toán đố"
+            }
+        ]
+    },
+    {
+        "id": 13,
+        "title": "Đề 13: Ôn Tập Tổng Hợp Toán & Tiếng Việt",
+        "questions": [
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 737, 892, 105, 806",
+                "correct": "635",
+                "explanation": "Tổng các số là 2540. Trung bình cộng là: 2540 : 4 = 635.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Một khu vườn hình chữ nhật (dùng để trồng hoa mộc hương) có chiều dài 29m, chiều rộng 19m. Tính diện tích khu vườn đó (m2)?",
+                "correct": "551",
+                "explanation": "Diện tích hình chữ nhật = Dài x Rộng = 29 x 19 = 551 (m2).",
+                "tag": "Diện tích"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào đồng nghĩa với từ 'Chăm chỉ'?",
+                "options": [
+                    "Lười biếng",
+                    "Siêng năng",
+                    "Nóng nảy",
+                    "Hiền lành"
+                ],
+                "correct": 1,
+                "explanation": "'Siêng năng' có cùng nghĩa là chịu khó làm việc giống 'chăm chỉ'.",
+                "tag": "Từ đồng nghĩa"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ 'mộc hương' (tên một loài cây) thuộc từ loại nào?",
+                "options": [
+                    "Danh từ",
+                    "Động từ",
+                    "Tính từ",
+                    "Đại từ"
+                ],
+                "correct": 0,
+                "explanation": "'Mộc hương' là tên gọi của một loài cây, do đó nó là Danh từ.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Trong câu 'Khung cảnh Sa Pa thật hùng vĩ', từ 'hùng vĩ' là:",
+                "options": [
+                    "Danh từ",
+                    "Động từ",
+                    "Tính từ",
+                    "Quan hệ từ"
+                ],
+                "correct": 2,
+                "explanation": "'Hùng vĩ' miêu tả đặc điểm của khung cảnh, là tính từ.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào sau đây là Danh từ?",
+                "options": [
+                    "Xanh biếc",
+                    "Chạy nhảy",
+                    "Ngôi trường",
+                    "Thân thiện"
+                ],
+                "correct": 2,
+                "explanation": "Danh từ là từ chỉ sự vật. 'Ngôi trường' chỉ sự vật.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 2201 x 4 = ?",
+                "correct": "8804",
+                "explanation": "Thực hiện phép nhân: 2201 x 4 = 8804.",
+                "tag": "Phép nhân"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 725 x 47 = ?",
+                "correct": "34075",
+                "explanation": "Thực hiện phép nhân: 725 x 47 = 34075.",
+                "tag": "Phép nhân"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào sau đây là Tính từ?",
+                "options": [
+                    "Đánh vợt",
+                    "Chạy bộ",
+                    "Thơm ngát",
+                    "Học sinh"
+                ],
+                "correct": 2,
+                "explanation": "Tính từ là từ chỉ đặc điểm, tính chất. 'Thơm ngát' chỉ đặc điểm mùi hương.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Trong câu 'Bố em đang tập tạ', từ 'tập' là từ loại gì?",
+                "options": [
+                    "Danh từ",
+                    "Tính từ",
+                    "Động từ",
+                    "Số từ"
+                ],
+                "correct": 2,
+                "explanation": "'Tập' là từ chỉ hoạt động của con người, nên nó là động từ.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "input",
+                "q": "Một cái sân hình vuông có cạnh 8m. Tính chu vi cái sân đó (m)?",
+                "correct": "32",
+                "explanation": "Chu vi hình vuông = Cạnh x 4 = 8 x 4 = 32 (m).",
+                "tag": "Chu vi"
+            },
+            {
+                "type": "multiple",
+                "q": "Bộ phận trả lời câu hỏi 'Ở đâu?' trong câu 'Trên cành cây, chim hót líu lo.' là:",
+                "options": [
+                    "Trên cành cây",
+                    "chim",
+                    "hót líu lo",
+                    "chim hót"
+                ],
+                "correct": 0,
+                "explanation": "Cụm từ chỉ địa điểm, vị trí là 'Trên cành cây'.",
+                "tag": "Ngữ pháp"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào sau đây là Tính từ?",
+                "options": [
+                    "Đánh vợt",
+                    "Chạy bộ",
+                    "Thơm ngát",
+                    "Học sinh"
+                ],
+                "correct": 2,
+                "explanation": "Tính từ là từ chỉ đặc điểm, tính chất. 'Thơm ngát' chỉ đặc điểm mùi hương.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 598, 126, 723, 521",
+                "correct": "492",
+                "explanation": "Tổng các số là 1968. Trung bình cộng là: 1968 : 4 = 492.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 67305 + 19318 = ?",
+                "correct": "86623",
+                "explanation": "Thực hiện phép cộng: 67305 + 19318 = 86623.",
+                "tag": "Phép cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 75663 + 15992 = ?",
+                "correct": "91655",
+                "explanation": "Thực hiện phép cộng: 75663 + 15992 = 91655.",
+                "tag": "Phép cộng"
+            },
+            {
+                "type": "multiple",
+                "q": "Trong câu 'Bố em đang tập tạ', từ 'tập' là từ loại gì?",
+                "options": [
+                    "Danh từ",
+                    "Tính từ",
+                    "Động từ",
+                    "Số từ"
+                ],
+                "correct": 2,
+                "explanation": "'Tập' là từ chỉ hoạt động của con người, nên nó là động từ.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "input",
+                "q": "Một đội công nhân thi công dự án hầm đường bộ, ngày đầu đào được 125m, ngày thứ hai đào gấp đôi ngày đầu. Hỏi cả hai ngày đào được bao nhiêu mét?",
+                "correct": "375",
+                "explanation": "Ngày thứ hai đào được: 125 x 2 = 250m. Cả hai ngày: 125 + 250 = 375m.",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "multiple",
+                "q": "Trong câu 'Khung cảnh Sa Pa thật hùng vĩ', từ 'hùng vĩ' là:",
+                "options": [
+                    "Danh từ",
+                    "Động từ",
+                    "Tính từ",
+                    "Quan hệ từ"
+                ],
+                "correct": 2,
+                "explanation": "'Hùng vĩ' miêu tả đặc điểm của khung cảnh, là tính từ.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "input",
+                "q": "Một đội công nhân thi công dự án hầm đường bộ, ngày đầu đào được 125m, ngày thứ hai đào gấp đôi ngày đầu. Hỏi cả hai ngày đào được bao nhiêu mét?",
+                "correct": "375",
+                "explanation": "Ngày thứ hai đào được: 125 x 2 = 250m. Cả hai ngày: 125 + 250 = 375m.",
+                "tag": "Toán đố"
+            }
+        ]
+    },
+    {
+        "id": 14,
+        "title": "Đề 14: Ôn Tập Tổng Hợp Toán & Tiếng Việt",
+        "questions": [
+            {
+                "type": "input",
+                "q": "Tính kết quả: 4409 x 8 = ?",
+                "correct": "35272",
+                "explanation": "Thực hiện phép nhân: 4409 x 8 = 35272.",
+                "tag": "Phép nhân"
+            },
+            {
+                "type": "multiple",
+                "q": "Tìm hình ảnh so sánh trong câu: 'Mắt chim bồ câu tròn xoe như hạt nhãn.'",
+                "options": [
+                    "Mắt chim bồ câu",
+                    "tròn xoe",
+                    "như hạt nhãn",
+                    "Mắt chim bồ câu tròn xoe như hạt nhãn"
+                ],
+                "correct": 2,
+                "explanation": "Cụm 'như hạt nhãn' là hình ảnh được dùng để so sánh với đôi mắt.",
+                "tag": "So sánh"
+            },
+            {
+                "type": "multiple",
+                "q": "Tìm hình ảnh so sánh trong câu: 'Mắt chim bồ câu tròn xoe như hạt nhãn.'",
+                "options": [
+                    "Mắt chim bồ câu",
+                    "tròn xoe",
+                    "như hạt nhãn",
+                    "Mắt chim bồ câu tròn xoe như hạt nhãn"
+                ],
+                "correct": 2,
+                "explanation": "Cụm 'như hạt nhãn' là hình ảnh được dùng để so sánh với đôi mắt.",
+                "tag": "So sánh"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào trái nghĩa với 'Dũng cảm'?",
+                "options": [
+                    "Anh hùng",
+                    "Nhát gan",
+                    "Kiên cường",
+                    "Gan dạ"
+                ],
+                "correct": 1,
+                "explanation": "'Nhát gan' chỉ sự sợ hãi, trái ngược với 'Dũng cảm'.",
+                "tag": "Từ trái nghĩa"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Trẻ em như búp trên cành' sử dụng biện pháp tu từ nào?",
+                "options": [
+                    "Nhân hoá",
+                    "So sánh",
+                    "Điệp từ",
+                    "Ẩn dụ"
+                ],
+                "correct": 1,
+                "explanation": "Có từ 'như' để so sánh trẻ em với búp trên cành.",
+                "tag": "So sánh"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 64922 + 31820 = ?",
+                "correct": "96742",
+                "explanation": "Thực hiện phép cộng: 64922 + 31820 = 96742.",
+                "tag": "Phép cộng"
+            },
+            {
+                "type": "input",
+                "q": "Một mảnh đất hình vuông có cạnh 20m. Tính diện tích mảnh đất đó (m2)?",
+                "correct": "400",
+                "explanation": "Diện tích hình vuông = Cạnh x Cạnh = 20 x 20 = 400 (m2).",
+                "tag": "Diện tích"
+            },
+            {
+                "type": "input",
+                "q": "Có 8 hộp bóng pickleball, mỗi hộp chứa 4 quả bóng. Người ta mua thêm 15 quả bóng lẻ nữa. Hỏi có tất cả bao nhiêu quả bóng?",
+                "correct": "47",
+                "explanation": "Số bóng trong các hộp là: 8 x 4 = 32 (quả). Tổng số bóng là: 32 + 15 = 47 (quả).",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 237 x 66 = ?",
+                "correct": "15642",
+                "explanation": "Thực hiện phép nhân: 237 x 66 = 15642.",
+                "tag": "Phép nhân"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 58473 + 22597 = ?",
+                "correct": "81070",
+                "explanation": "Thực hiện phép cộng: 58473 + 22597 = 81070.",
+                "tag": "Phép cộng"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào sau đây là Động từ?",
+                "options": [
+                    "Xinh đẹp",
+                    "Chăm sóc",
+                    "Bông hoa",
+                    "Rực rỡ"
+                ],
+                "correct": 1,
+                "explanation": "Động từ là từ chỉ hoạt động. 'Chăm sóc' là hoạt động.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ đồng nghĩa với 'Đất nước' là gì?",
+                "options": [
+                    "Tổ quốc",
+                    "Gia đình",
+                    "Làng xóm",
+                    "Phố phường"
+                ],
+                "correct": 0,
+                "explanation": "'Tổ quốc' đồng nghĩa với 'Đất nước'.",
+                "tag": "Từ đồng nghĩa"
+            },
+            {
+                "type": "input",
+                "q": "Một đội công nhân thi công dự án hầm đường bộ, ngày đầu đào được 125m, ngày thứ hai đào gấp đôi ngày đầu. Hỏi cả hai ngày đào được bao nhiêu mét?",
+                "correct": "375",
+                "explanation": "Ngày thứ hai đào được: 125 x 2 = 250m. Cả hai ngày: 125 + 250 = 375m.",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào trái nghĩa với 'Dũng cảm'?",
+                "options": [
+                    "Anh hùng",
+                    "Nhát gan",
+                    "Kiên cường",
+                    "Gan dạ"
+                ],
+                "correct": 1,
+                "explanation": "'Nhát gan' chỉ sự sợ hãi, trái ngược với 'Dũng cảm'.",
+                "tag": "Từ trái nghĩa"
+            },
+            {
+                "type": "input",
+                "q": "Một khu vườn hình chữ nhật (dùng để trồng hoa mộc hương) có chiều dài 19m, chiều rộng 13m. Tính diện tích khu vườn đó (m2)?",
+                "correct": "247",
+                "explanation": "Diện tích hình chữ nhật = Dài x Rộng = 19 x 13 = 247 (m2).",
+                "tag": "Diện tích"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu nào dưới đây có nhân hoá?",
+                "options": [
+                    "Bông hoa rất đẹp.",
+                    "Chị ong nâu đang bay đi lấy mật.",
+                    "Trời hôm nay nắng to.",
+                    "Em đang học bài."
+                ],
+                "correct": 1,
+                "explanation": "Gọi ong bằng 'chị' - từ ngữ vốn dùng gọi người.",
+                "tag": "Nhân hoá"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào đồng nghĩa với 'To lớn'?",
+                "options": [
+                    "Khổng lồ",
+                    "Nhỏ bé",
+                    "Tí hon",
+                    "Xinh xắn"
+                ],
+                "correct": 0,
+                "explanation": "'Khổng lồ' cùng chỉ kích thước rất lớn.",
+                "tag": "Từ đồng nghĩa"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 411, 277, 572",
+                "correct": "420",
+                "explanation": "Tổng các số là 1260. Trung bình cộng là: 1260 : 3 = 420.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 735, 211, 674",
+                "correct": "540",
+                "explanation": "Tổng các số là 1620. Trung bình cộng là: 1620 : 3 = 540.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "multiple",
+                "q": "Dấu ngoặc kép dùng để làm gì?",
+                "options": [
+                    "Kết thúc câu",
+                    "Đánh dấu lời nói trực tiếp",
+                    "Ngăn cách các từ",
+                    "Chỉ sự liệt kê"
+                ],
+                "correct": 1,
+                "explanation": "Dấu ngoặc kép được dùng để trích dẫn lời nói trực tiếp hoặc một từ dùng với ý nghĩa đặc biệt.",
+                "tag": "Dấu câu"
+            }
+        ]
+    },
+    {
+        "id": 15,
+        "title": "Đề 15: Ôn Tập Tổng Hợp Toán & Tiếng Việt",
+        "questions": [
+            {
+                "type": "input",
+                "q": "Một sân tập pickleball hình chữ nhật có chiều dài 27m, chiều rộng 12m. Tính chu vi sân (m)?",
+                "correct": "78",
+                "explanation": "Chu vi hình chữ nhật = (Dài + Rộng) x 2 = (27 + 12) x 2 = 78 (m).",
+                "tag": "Chu vi"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào trái nghĩa với 'Mở rộng'?",
+                "options": [
+                    "Thu hẹp",
+                    "Kéo dài",
+                    "Phát triển",
+                    "Lan toả"
+                ],
+                "correct": 0,
+                "explanation": "'Thu hẹp' chỉ việc làm cho nhỏ lại, trái nghĩa với làm to ra của 'Mở rộng'.",
+                "tag": "Từ trái nghĩa"
+            },
+            {
+                "type": "input",
+                "q": "Một cái sân hình vuông có cạnh 5m. Tính chu vi cái sân đó (m)?",
+                "correct": "20",
+                "explanation": "Chu vi hình vuông = Cạnh x 4 = 5 x 4 = 20 (m).",
+                "tag": "Chu vi"
+            },
+            {
+                "type": "multiple",
+                "q": "Trong câu 'Bố em đang tập tạ', từ 'tập' là từ loại gì?",
+                "options": [
+                    "Danh từ",
+                    "Tính từ",
+                    "Động từ",
+                    "Số từ"
+                ],
+                "correct": 2,
+                "explanation": "'Tập' là từ chỉ hoạt động của con người, nên nó là động từ.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 5496 x 5 = ?",
+                "correct": "27480",
+                "explanation": "Thực hiện phép nhân: 5496 x 5 = 27480.",
+                "tag": "Phép nhân"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào đồng nghĩa với từ 'Chăm chỉ'?",
+                "options": [
+                    "Lười biếng",
+                    "Siêng năng",
+                    "Nóng nảy",
+                    "Hiền lành"
+                ],
+                "correct": 1,
+                "explanation": "'Siêng năng' có cùng nghĩa là chịu khó làm việc giống 'chăm chỉ'.",
+                "tag": "Từ đồng nghĩa"
+            },
+            {
+                "type": "multiple",
+                "q": "Dấu ngoặc kép dùng để làm gì?",
+                "options": [
+                    "Kết thúc câu",
+                    "Đánh dấu lời nói trực tiếp",
+                    "Ngăn cách các từ",
+                    "Chỉ sự liệt kê"
+                ],
+                "correct": 1,
+                "explanation": "Dấu ngoặc kép được dùng để trích dẫn lời nói trực tiếp hoặc một từ dùng với ý nghĩa đặc biệt.",
+                "tag": "Dấu câu"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào đồng nghĩa với từ 'Chăm chỉ'?",
+                "options": [
+                    "Lười biếng",
+                    "Siêng năng",
+                    "Nóng nảy",
+                    "Hiền lành"
+                ],
+                "correct": 1,
+                "explanation": "'Siêng năng' có cùng nghĩa là chịu khó làm việc giống 'chăm chỉ'.",
+                "tag": "Từ đồng nghĩa"
+            },
+            {
+                "type": "multiple",
+                "q": "Trong câu 'Khung cảnh Sa Pa thật hùng vĩ', từ 'hùng vĩ' là:",
+                "options": [
+                    "Danh từ",
+                    "Động từ",
+                    "Tính từ",
+                    "Quan hệ từ"
+                ],
+                "correct": 2,
+                "explanation": "'Hùng vĩ' miêu tả đặc điểm của khung cảnh, là tính từ.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ 'mộc hương' (tên một loài cây) thuộc từ loại nào?",
+                "options": [
+                    "Danh từ",
+                    "Động từ",
+                    "Tính từ",
+                    "Đại từ"
+                ],
+                "correct": 0,
+                "explanation": "'Mộc hương' là tên gọi của một loài cây, do đó nó là Danh từ.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 473, 316, 379, 240",
+                "correct": "352",
+                "explanation": "Tổng các số là 1408. Trung bình cộng là: 1408 : 4 = 352.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 4188 x 6 = ?",
+                "correct": "25128",
+                "explanation": "Thực hiện phép nhân: 4188 x 6 = 25128.",
+                "tag": "Phép nhân"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào sau đây là Danh từ?",
+                "options": [
+                    "Xanh biếc",
+                    "Chạy nhảy",
+                    "Ngôi trường",
+                    "Thân thiện"
+                ],
+                "correct": 2,
+                "explanation": "Danh từ là từ chỉ sự vật. 'Ngôi trường' chỉ sự vật.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 78837 + 3417 = ?",
+                "correct": "82254",
+                "explanation": "Thực hiện phép cộng: 78837 + 3417 = 82254.",
+                "tag": "Phép cộng"
+            },
+            {
+                "type": "input",
+                "q": "Một đoạn đường cao tốc dự kiến thi công dài 3400m. Đến nay đã bàn giao được 3240m mặt bằng. Hỏi còn bao nhiêu mét mặt bằng chưa bàn giao?",
+                "correct": "160",
+                "explanation": "Số mét mặt bằng chưa bàn giao là: 3400 - 3240 = 160 (m).",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào sau đây là Động từ?",
+                "options": [
+                    "Xinh đẹp",
+                    "Chăm sóc",
+                    "Bông hoa",
+                    "Rực rỡ"
+                ],
+                "correct": 1,
+                "explanation": "Động từ là từ chỉ hoạt động. 'Chăm sóc' là hoạt động.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "input",
+                "q": "Cô giáo chia nhóm để làm bài tập, có 7 nhóm học sinh, mỗi nhóm được phát 2 chiếc bút. Hỏi cô giáo đã phát tất cả bao nhiêu chiếc bút?",
+                "correct": "14",
+                "explanation": "Số chiếc bút cô giáo đã phát là: 7 x 2 = 14 (chiếc).",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào trái nghĩa với 'Dũng cảm'?",
+                "options": [
+                    "Anh hùng",
+                    "Nhát gan",
+                    "Kiên cường",
+                    "Gan dạ"
+                ],
+                "correct": 1,
+                "explanation": "'Nhát gan' chỉ sự sợ hãi, trái ngược với 'Dũng cảm'.",
+                "tag": "Từ trái nghĩa"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 48911 + 14438 = ?",
+                "correct": "63349",
+                "explanation": "Thực hiện phép cộng: 48911 + 14438 = 63349.",
+                "tag": "Phép cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 200, 322, 138",
+                "correct": "220",
+                "explanation": "Tổng các số là 660. Trung bình cộng là: 660 : 3 = 220.",
+                "tag": "Trung bình cộng"
+            }
+        ]
+    },
+    {
+        "id": 16,
+        "title": "Đề 16: Ôn Tập Tổng Hợp Toán & Tiếng Việt",
+        "questions": [
+            {
+                "type": "multiple",
+                "q": "Từ nào trái nghĩa với 'Mở rộng'?",
+                "options": [
+                    "Thu hẹp",
+                    "Kéo dài",
+                    "Phát triển",
+                    "Lan toả"
+                ],
+                "correct": 0,
+                "explanation": "'Thu hẹp' chỉ việc làm cho nhỏ lại, trái nghĩa với làm to ra của 'Mở rộng'.",
+                "tag": "Từ trái nghĩa"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào đồng nghĩa với 'To lớn'?",
+                "options": [
+                    "Khổng lồ",
+                    "Nhỏ bé",
+                    "Tí hon",
+                    "Xinh xắn"
+                ],
+                "correct": 0,
+                "explanation": "'Khổng lồ' cùng chỉ kích thước rất lớn.",
+                "tag": "Từ đồng nghĩa"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào sau đây là Danh từ?",
+                "options": [
+                    "Xanh biếc",
+                    "Chạy nhảy",
+                    "Ngôi trường",
+                    "Thân thiện"
+                ],
+                "correct": 2,
+                "explanation": "Danh từ là từ chỉ sự vật. 'Ngôi trường' chỉ sự vật.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu nào dưới đây có nhân hoá?",
+                "options": [
+                    "Bông hoa rất đẹp.",
+                    "Chị ong nâu đang bay đi lấy mật.",
+                    "Trời hôm nay nắng to.",
+                    "Em đang học bài."
+                ],
+                "correct": 1,
+                "explanation": "Gọi ong bằng 'chị' - từ ngữ vốn dùng gọi người.",
+                "tag": "Nhân hoá"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Trẻ em như búp trên cành' sử dụng biện pháp tu từ nào?",
+                "options": [
+                    "Nhân hoá",
+                    "So sánh",
+                    "Điệp từ",
+                    "Ẩn dụ"
+                ],
+                "correct": 1,
+                "explanation": "Có từ 'như' để so sánh trẻ em với búp trên cành.",
+                "tag": "So sánh"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Nam đang đá bóng ngoài sân.' thuộc mẫu câu nào?",
+                "options": [
+                    "Ai là gì?",
+                    "Ai làm gì?",
+                    "Ai thế nào?",
+                    "Câu khiến"
+                ],
+                "correct": 1,
+                "explanation": "'đang đá bóng' chỉ hoạt động, nên là mẫu câu Ai làm gì?.",
+                "tag": "Kiểu câu"
+            },
+            {
+                "type": "input",
+                "q": "Một khu vườn hình chữ nhật (dùng để trồng hoa mộc hương) có chiều dài 22m, chiều rộng 20m. Tính diện tích khu vườn đó (m2)?",
+                "correct": "440",
+                "explanation": "Diện tích hình chữ nhật = Dài x Rộng = 22 x 20 = 440 (m2).",
+                "tag": "Diện tích"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào đồng nghĩa với từ 'Chăm chỉ'?",
+                "options": [
+                    "Lười biếng",
+                    "Siêng năng",
+                    "Nóng nảy",
+                    "Hiền lành"
+                ],
+                "correct": 1,
+                "explanation": "'Siêng năng' có cùng nghĩa là chịu khó làm việc giống 'chăm chỉ'.",
+                "tag": "Từ đồng nghĩa"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào đồng nghĩa với 'To lớn'?",
+                "options": [
+                    "Khổng lồ",
+                    "Nhỏ bé",
+                    "Tí hon",
+                    "Xinh xắn"
+                ],
+                "correct": 0,
+                "explanation": "'Khổng lồ' cùng chỉ kích thước rất lớn.",
+                "tag": "Từ đồng nghĩa"
+            },
+            {
+                "type": "input",
+                "q": "Một mảnh đất hình vuông có cạnh 12m. Tính diện tích mảnh đất đó (m2)?",
+                "correct": "144",
+                "explanation": "Diện tích hình vuông = Cạnh x Cạnh = 12 x 12 = 144 (m2).",
+                "tag": "Diện tích"
+            },
+            {
+                "type": "multiple",
+                "q": "Bộ phận trả lời câu hỏi 'Ở đâu?' trong câu 'Trên cành cây, chim hót líu lo.' là:",
+                "options": [
+                    "Trên cành cây",
+                    "chim",
+                    "hót líu lo",
+                    "chim hót"
+                ],
+                "correct": 0,
+                "explanation": "Cụm từ chỉ địa điểm, vị trí là 'Trên cành cây'.",
+                "tag": "Ngữ pháp"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 29587 + 6266 = ?",
+                "correct": "35853",
+                "explanation": "Thực hiện phép cộng: 29587 + 6266 = 35853.",
+                "tag": "Phép cộng"
+            },
+            {
+                "type": "input",
+                "q": "Có 8 hộp bóng pickleball, mỗi hộp chứa 4 quả bóng. Người ta mua thêm 15 quả bóng lẻ nữa. Hỏi có tất cả bao nhiêu quả bóng?",
+                "correct": "47",
+                "explanation": "Số bóng trong các hộp là: 8 x 4 = 32 (quả). Tổng số bóng là: 32 + 15 = 47 (quả).",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào sau đây là Tính từ?",
+                "options": [
+                    "Đánh vợt",
+                    "Chạy bộ",
+                    "Thơm ngát",
+                    "Học sinh"
+                ],
+                "correct": 2,
+                "explanation": "Tính từ là từ chỉ đặc điểm, tính chất. 'Thơm ngát' chỉ đặc điểm mùi hương.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 3278 x 3 = ?",
+                "correct": "9834",
+                "explanation": "Thực hiện phép nhân: 3278 x 3 = 9834.",
+                "tag": "Phép nhân"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 848, 945, 297, 118",
+                "correct": "552",
+                "explanation": "Tổng các số là 2208. Trung bình cộng là: 2208 : 4 = 552.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 72888 + 5865 = ?",
+                "correct": "78753",
+                "explanation": "Thực hiện phép cộng: 72888 + 5865 = 78753.",
+                "tag": "Phép cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 687, 278, 483, 268",
+                "correct": "429",
+                "explanation": "Tổng các số là 1716. Trung bình cộng là: 1716 : 4 = 429.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Một đoạn đường cao tốc dự kiến thi công dài 3400m. Đến nay đã bàn giao được 3240m mặt bằng. Hỏi còn bao nhiêu mét mặt bằng chưa bàn giao?",
+                "correct": "160",
+                "explanation": "Số mét mặt bằng chưa bàn giao là: 3400 - 3240 = 160 (m).",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 6029 x 6 = ?",
+                "correct": "36174",
+                "explanation": "Thực hiện phép nhân: 6029 x 6 = 36174.",
+                "tag": "Phép nhân"
+            }
+        ]
+    },
+    {
+        "id": 17,
+        "title": "Đề 17: Ôn Tập Tổng Hợp Toán & Tiếng Việt",
+        "questions": [
+            {
+                "type": "multiple",
+                "q": "Từ nào trái nghĩa với 'Mở rộng'?",
+                "options": [
+                    "Thu hẹp",
+                    "Kéo dài",
+                    "Phát triển",
+                    "Lan toả"
+                ],
+                "correct": 0,
+                "explanation": "'Thu hẹp' chỉ việc làm cho nhỏ lại, trái nghĩa với làm to ra của 'Mở rộng'.",
+                "tag": "Từ trái nghĩa"
+            },
+            {
+                "type": "input",
+                "q": "Cô giáo chia nhóm để làm bài tập, có 7 nhóm học sinh, mỗi nhóm được phát 2 chiếc bút. Hỏi cô giáo đã phát tất cả bao nhiêu chiếc bút?",
+                "correct": "14",
+                "explanation": "Số chiếc bút cô giáo đã phát là: 7 x 2 = 14 (chiếc).",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "multiple",
+                "q": "Tìm hình ảnh so sánh trong câu: 'Mắt chim bồ câu tròn xoe như hạt nhãn.'",
+                "options": [
+                    "Mắt chim bồ câu",
+                    "tròn xoe",
+                    "như hạt nhãn",
+                    "Mắt chim bồ câu tròn xoe như hạt nhãn"
+                ],
+                "correct": 2,
+                "explanation": "Cụm 'như hạt nhãn' là hình ảnh được dùng để so sánh với đôi mắt.",
+                "tag": "So sánh"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào trái nghĩa với 'Dũng cảm'?",
+                "options": [
+                    "Anh hùng",
+                    "Nhát gan",
+                    "Kiên cường",
+                    "Gan dạ"
+                ],
+                "correct": 1,
+                "explanation": "'Nhát gan' chỉ sự sợ hãi, trái ngược với 'Dũng cảm'.",
+                "tag": "Từ trái nghĩa"
+            },
+            {
+                "type": "input",
+                "q": "Bác nông dân trồng một cây mộc hương. Năm đầu cây cao 120cm, năm thứ hai cây cao thêm 45cm. Hỏi sau hai năm cây cao bao nhiêu xăng-ti-mét?",
+                "correct": "165",
+                "explanation": "Chiều cao của cây sau hai năm là: 120 + 45 = 165 (cm).",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "input",
+                "q": "Một sân tập pickleball hình chữ nhật có chiều dài 30m, chiều rộng 17m. Tính chu vi sân (m)?",
+                "correct": "94",
+                "explanation": "Chu vi hình chữ nhật = (Dài + Rộng) x 2 = (30 + 17) x 2 = 94 (m).",
+                "tag": "Chu vi"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu nào dưới đây có nhân hoá?",
+                "options": [
+                    "Bông hoa rất đẹp.",
+                    "Chị ong nâu đang bay đi lấy mật.",
+                    "Trời hôm nay nắng to.",
+                    "Em đang học bài."
+                ],
+                "correct": 1,
+                "explanation": "Gọi ong bằng 'chị' - từ ngữ vốn dùng gọi người.",
+                "tag": "Nhân hoá"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 208 x 57 = ?",
+                "correct": "11856",
+                "explanation": "Thực hiện phép nhân: 208 x 57 = 11856.",
+                "tag": "Phép nhân"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 34560 + 53864 = ?",
+                "correct": "88424",
+                "explanation": "Thực hiện phép cộng: 34560 + 53864 = 88424.",
+                "tag": "Phép cộng"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào trái nghĩa với 'Dũng cảm'?",
+                "options": [
+                    "Anh hùng",
+                    "Nhát gan",
+                    "Kiên cường",
+                    "Gan dạ"
+                ],
+                "correct": 1,
+                "explanation": "'Nhát gan' chỉ sự sợ hãi, trái ngược với 'Dũng cảm'.",
+                "tag": "Từ trái nghĩa"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 442, 866, 355, 253",
+                "correct": "479",
+                "explanation": "Tổng các số là 1916. Trung bình cộng là: 1916 : 4 = 479.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 723, 340, 764",
+                "correct": "609",
+                "explanation": "Tổng các số là 1827. Trung bình cộng là: 1827 : 3 = 609.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào đồng nghĩa với từ 'Chăm chỉ'?",
+                "options": [
+                    "Lười biếng",
+                    "Siêng năng",
+                    "Nóng nảy",
+                    "Hiền lành"
+                ],
+                "correct": 1,
+                "explanation": "'Siêng năng' có cùng nghĩa là chịu khó làm việc giống 'chăm chỉ'.",
+                "tag": "Từ đồng nghĩa"
+            },
+            {
+                "type": "input",
+                "q": "Một sân tập pickleball hình chữ nhật có chiều dài 14m, chiều rộng 11m. Tính chu vi sân (m)?",
+                "correct": "50",
+                "explanation": "Chu vi hình chữ nhật = (Dài + Rộng) x 2 = (14 + 11) x 2 = 50 (m).",
+                "tag": "Chu vi"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Ông mặt trời đạp xe qua đỉnh núi' sử dụng biện pháp tu từ nào?",
+                "options": [
+                    "So sánh",
+                    "Nhân hoá",
+                    "Nói quá",
+                    "Đảo ngữ"
+                ],
+                "correct": 1,
+                "explanation": "Gán hành động 'đạp xe' của con người cho mặt trời là nhân hoá.",
+                "tag": "Nhân hoá"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào trái nghĩa với 'Mở rộng'?",
+                "options": [
+                    "Thu hẹp",
+                    "Kéo dài",
+                    "Phát triển",
+                    "Lan toả"
+                ],
+                "correct": 0,
+                "explanation": "'Thu hẹp' chỉ việc làm cho nhỏ lại, trái nghĩa với làm to ra của 'Mở rộng'.",
+                "tag": "Từ trái nghĩa"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 753 x 60 = ?",
+                "correct": "45180",
+                "explanation": "Thực hiện phép nhân: 753 x 60 = 45180.",
+                "tag": "Phép nhân"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 26836 + 46175 = ?",
+                "correct": "73011",
+                "explanation": "Thực hiện phép cộng: 26836 + 46175 = 73011.",
+                "tag": "Phép cộng"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu nào dưới đây có nhân hoá?",
+                "options": [
+                    "Bông hoa rất đẹp.",
+                    "Chị ong nâu đang bay đi lấy mật.",
+                    "Trời hôm nay nắng to.",
+                    "Em đang học bài."
+                ],
+                "correct": 1,
+                "explanation": "Gọi ong bằng 'chị' - từ ngữ vốn dùng gọi người.",
+                "tag": "Nhân hoá"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào trái nghĩa với 'Dũng cảm'?",
+                "options": [
+                    "Anh hùng",
+                    "Nhát gan",
+                    "Kiên cường",
+                    "Gan dạ"
+                ],
+                "correct": 1,
+                "explanation": "'Nhát gan' chỉ sự sợ hãi, trái ngược với 'Dũng cảm'.",
+                "tag": "Từ trái nghĩa"
+            }
+        ]
+    },
+    {
+        "id": 18,
+        "title": "Đề 18: Ôn Tập Tổng Hợp Toán & Tiếng Việt",
+        "questions": [
+            {
+                "type": "multiple",
+                "q": "Từ 'mộc hương' (tên một loài cây) thuộc từ loại nào?",
+                "options": [
+                    "Danh từ",
+                    "Động từ",
+                    "Tính từ",
+                    "Đại từ"
+                ],
+                "correct": 0,
+                "explanation": "'Mộc hương' là tên gọi của một loài cây, do đó nó là Danh từ.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "input",
+                "q": "Bác nông dân trồng một cây mộc hương. Năm đầu cây cao 120cm, năm thứ hai cây cao thêm 45cm. Hỏi sau hai năm cây cao bao nhiêu xăng-ti-mét?",
+                "correct": "165",
+                "explanation": "Chiều cao của cây sau hai năm là: 120 + 45 = 165 (cm).",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 381, 633, 630",
+                "correct": "548",
+                "explanation": "Tổng các số là 1644. Trung bình cộng là: 1644 : 3 = 548.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 997, 418, 625",
+                "correct": "680",
+                "explanation": "Tổng các số là 2040. Trung bình cộng là: 2040 : 3 = 680.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "multiple",
+                "q": "Dấu ngoặc kép dùng để làm gì?",
+                "options": [
+                    "Kết thúc câu",
+                    "Đánh dấu lời nói trực tiếp",
+                    "Ngăn cách các từ",
+                    "Chỉ sự liệt kê"
+                ],
+                "correct": 1,
+                "explanation": "Dấu ngoặc kép được dùng để trích dẫn lời nói trực tiếp hoặc một từ dùng với ý nghĩa đặc biệt.",
+                "tag": "Dấu câu"
+            },
+            {
+                "type": "multiple",
+                "q": "Trong câu 'Khung cảnh Sa Pa thật hùng vĩ', từ 'hùng vĩ' là:",
+                "options": [
+                    "Danh từ",
+                    "Động từ",
+                    "Tính từ",
+                    "Quan hệ từ"
+                ],
+                "correct": 2,
+                "explanation": "'Hùng vĩ' miêu tả đặc điểm của khung cảnh, là tính từ.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 104 x 97 = ?",
+                "correct": "10088",
+                "explanation": "Thực hiện phép nhân: 104 x 97 = 10088.",
+                "tag": "Phép nhân"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Nam đang đá bóng ngoài sân.' thuộc mẫu câu nào?",
+                "options": [
+                    "Ai là gì?",
+                    "Ai làm gì?",
+                    "Ai thế nào?",
+                    "Câu khiến"
+                ],
+                "correct": 1,
+                "explanation": "'đang đá bóng' chỉ hoạt động, nên là mẫu câu Ai làm gì?.",
+                "tag": "Kiểu câu"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 37514 + 49145 = ?",
+                "correct": "86659",
+                "explanation": "Thực hiện phép cộng: 37514 + 49145 = 86659.",
+                "tag": "Phép cộng"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Nam đang đá bóng ngoài sân.' thuộc mẫu câu nào?",
+                "options": [
+                    "Ai là gì?",
+                    "Ai làm gì?",
+                    "Ai thế nào?",
+                    "Câu khiến"
+                ],
+                "correct": 1,
+                "explanation": "'đang đá bóng' chỉ hoạt động, nên là mẫu câu Ai làm gì?.",
+                "tag": "Kiểu câu"
+            },
+            {
+                "type": "input",
+                "q": "Một sân tập pickleball hình chữ nhật có chiều dài 33m, chiều rộng 19m. Tính chu vi sân (m)?",
+                "correct": "104",
+                "explanation": "Chu vi hình chữ nhật = (Dài + Rộng) x 2 = (33 + 19) x 2 = 104 (m).",
+                "tag": "Chu vi"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 31560 + 7052 = ?",
+                "correct": "38612",
+                "explanation": "Thực hiện phép cộng: 31560 + 7052 = 38612.",
+                "tag": "Phép cộng"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Cậu hãy làm bài tập đi!' là loại câu gì?",
+                "options": [
+                    "Câu kể",
+                    "Câu hỏi",
+                    "Câu khiến",
+                    "Câu cảm"
+                ],
+                "correct": 2,
+                "explanation": "Câu có từ 'hãy', 'đi' dùng để yêu cầu, nhắc nhở là câu khiến.",
+                "tag": "Kiểu câu"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào trái nghĩa với 'Dũng cảm'?",
+                "options": [
+                    "Anh hùng",
+                    "Nhát gan",
+                    "Kiên cường",
+                    "Gan dạ"
+                ],
+                "correct": 1,
+                "explanation": "'Nhát gan' chỉ sự sợ hãi, trái ngược với 'Dũng cảm'.",
+                "tag": "Từ trái nghĩa"
+            },
+            {
+                "type": "input",
+                "q": "Một sân tập pickleball hình chữ nhật có chiều dài 29m, chiều rộng 15m. Tính chu vi sân (m)?",
+                "correct": "88",
+                "explanation": "Chu vi hình chữ nhật = (Dài + Rộng) x 2 = (29 + 15) x 2 = 88 (m).",
+                "tag": "Chu vi"
+            },
+            {
+                "type": "input",
+                "q": "Cô giáo chia nhóm để làm bài tập, có 7 nhóm học sinh, mỗi nhóm được phát 2 chiếc bút. Hỏi cô giáo đã phát tất cả bao nhiêu chiếc bút?",
+                "correct": "14",
+                "explanation": "Số chiếc bút cô giáo đã phát là: 7 x 2 = 14 (chiếc).",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào sau đây là Danh từ?",
+                "options": [
+                    "Xanh biếc",
+                    "Chạy nhảy",
+                    "Ngôi trường",
+                    "Thân thiện"
+                ],
+                "correct": 2,
+                "explanation": "Danh từ là từ chỉ sự vật. 'Ngôi trường' chỉ sự vật.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Trong câu 'Bố em đang tập tạ', từ 'tập' là từ loại gì?",
+                "options": [
+                    "Danh từ",
+                    "Tính từ",
+                    "Động từ",
+                    "Số từ"
+                ],
+                "correct": 2,
+                "explanation": "'Tập' là từ chỉ hoạt động của con người, nên nó là động từ.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Bộ phận trả lời câu hỏi 'Ở đâu?' trong câu 'Trên cành cây, chim hót líu lo.' là:",
+                "options": [
+                    "Trên cành cây",
+                    "chim",
+                    "hót líu lo",
+                    "chim hót"
+                ],
+                "correct": 0,
+                "explanation": "Cụm từ chỉ địa điểm, vị trí là 'Trên cành cây'.",
+                "tag": "Ngữ pháp"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 7476 x 3 = ?",
+                "correct": "22428",
+                "explanation": "Thực hiện phép nhân: 7476 x 3 = 22428.",
+                "tag": "Phép nhân"
+            }
+        ]
+    },
+    {
+        "id": 19,
+        "title": "Đề 19: Ôn Tập Tổng Hợp Toán & Tiếng Việt",
+        "questions": [
+            {
+                "type": "input",
+                "q": "Tính kết quả: 6024 x 4 = ?",
+                "correct": "24096",
+                "explanation": "Thực hiện phép nhân: 6024 x 4 = 24096.",
+                "tag": "Phép nhân"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào sau đây là Danh từ?",
+                "options": [
+                    "Xanh biếc",
+                    "Chạy nhảy",
+                    "Ngôi trường",
+                    "Thân thiện"
+                ],
+                "correct": 2,
+                "explanation": "Danh từ là từ chỉ sự vật. 'Ngôi trường' chỉ sự vật.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ đồng nghĩa với 'Đất nước' là gì?",
+                "options": [
+                    "Tổ quốc",
+                    "Gia đình",
+                    "Làng xóm",
+                    "Phố phường"
+                ],
+                "correct": 0,
+                "explanation": "'Tổ quốc' đồng nghĩa với 'Đất nước'.",
+                "tag": "Từ đồng nghĩa"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào trái nghĩa với 'Dũng cảm'?",
+                "options": [
+                    "Anh hùng",
+                    "Nhát gan",
+                    "Kiên cường",
+                    "Gan dạ"
+                ],
+                "correct": 1,
+                "explanation": "'Nhát gan' chỉ sự sợ hãi, trái ngược với 'Dũng cảm'.",
+                "tag": "Từ trái nghĩa"
+            },
+            {
+                "type": "input",
+                "q": "Cô giáo chia nhóm để làm bài tập, có 7 nhóm học sinh, mỗi nhóm được phát 2 chiếc bút. Hỏi cô giáo đã phát tất cả bao nhiêu chiếc bút?",
+                "correct": "14",
+                "explanation": "Số chiếc bút cô giáo đã phát là: 7 x 2 = 14 (chiếc).",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 188, 238, 173, 661",
+                "correct": "315",
+                "explanation": "Tổng các số là 1260. Trung bình cộng là: 1260 : 4 = 315.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Có 8 hộp bóng pickleball, mỗi hộp chứa 4 quả bóng. Người ta mua thêm 15 quả bóng lẻ nữa. Hỏi có tất cả bao nhiêu quả bóng?",
+                "correct": "47",
+                "explanation": "Số bóng trong các hộp là: 8 x 4 = 32 (quả). Tổng số bóng là: 32 + 15 = 47 (quả).",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 44080 + 29703 = ?",
+                "correct": "73783",
+                "explanation": "Thực hiện phép cộng: 44080 + 29703 = 73783.",
+                "tag": "Phép cộng"
+            },
+            {
+                "type": "input",
+                "q": "Một mảnh đất hình vuông có cạnh 24m. Tính diện tích mảnh đất đó (m2)?",
+                "correct": "576",
+                "explanation": "Diện tích hình vuông = Cạnh x Cạnh = 24 x 24 = 576 (m2).",
+                "tag": "Diện tích"
+            },
+            {
+                "type": "multiple",
+                "q": "Dấu ngoặc kép dùng để làm gì?",
+                "options": [
+                    "Kết thúc câu",
+                    "Đánh dấu lời nói trực tiếp",
+                    "Ngăn cách các từ",
+                    "Chỉ sự liệt kê"
+                ],
+                "correct": 1,
+                "explanation": "Dấu ngoặc kép được dùng để trích dẫn lời nói trực tiếp hoặc một từ dùng với ý nghĩa đặc biệt.",
+                "tag": "Dấu câu"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 23120 + 62438 = ?",
+                "correct": "85558",
+                "explanation": "Thực hiện phép cộng: 23120 + 62438 = 85558.",
+                "tag": "Phép cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 7614 x 7 = ?",
+                "correct": "53298",
+                "explanation": "Thực hiện phép nhân: 7614 x 7 = 53298.",
+                "tag": "Phép nhân"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Nam đang đá bóng ngoài sân.' thuộc mẫu câu nào?",
+                "options": [
+                    "Ai là gì?",
+                    "Ai làm gì?",
+                    "Ai thế nào?",
+                    "Câu khiến"
+                ],
+                "correct": 1,
+                "explanation": "'đang đá bóng' chỉ hoạt động, nên là mẫu câu Ai làm gì?.",
+                "tag": "Kiểu câu"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào đồng nghĩa với 'To lớn'?",
+                "options": [
+                    "Khổng lồ",
+                    "Nhỏ bé",
+                    "Tí hon",
+                    "Xinh xắn"
+                ],
+                "correct": 0,
+                "explanation": "'Khổng lồ' cùng chỉ kích thước rất lớn.",
+                "tag": "Từ đồng nghĩa"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 677, 625, 681",
+                "correct": "661",
+                "explanation": "Tổng các số là 1983. Trung bình cộng là: 1983 : 3 = 661.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Trẻ em như búp trên cành' sử dụng biện pháp tu từ nào?",
+                "options": [
+                    "Nhân hoá",
+                    "So sánh",
+                    "Điệp từ",
+                    "Ẩn dụ"
+                ],
+                "correct": 1,
+                "explanation": "Có từ 'như' để so sánh trẻ em với búp trên cành.",
+                "tag": "So sánh"
+            },
+            {
+                "type": "multiple",
+                "q": "Bộ phận trả lời câu hỏi 'Ở đâu?' trong câu 'Trên cành cây, chim hót líu lo.' là:",
+                "options": [
+                    "Trên cành cây",
+                    "chim",
+                    "hót líu lo",
+                    "chim hót"
+                ],
+                "correct": 0,
+                "explanation": "Cụm từ chỉ địa điểm, vị trí là 'Trên cành cây'.",
+                "tag": "Ngữ pháp"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Nam đang đá bóng ngoài sân.' thuộc mẫu câu nào?",
+                "options": [
+                    "Ai là gì?",
+                    "Ai làm gì?",
+                    "Ai thế nào?",
+                    "Câu khiến"
+                ],
+                "correct": 1,
+                "explanation": "'đang đá bóng' chỉ hoạt động, nên là mẫu câu Ai làm gì?.",
+                "tag": "Kiểu câu"
+            },
+            {
+                "type": "input",
+                "q": "Một sân tập pickleball hình chữ nhật có chiều dài 29m, chiều rộng 16m. Tính chu vi sân (m)?",
+                "correct": "90",
+                "explanation": "Chu vi hình chữ nhật = (Dài + Rộng) x 2 = (29 + 16) x 2 = 90 (m).",
+                "tag": "Chu vi"
+            },
+            {
+                "type": "multiple",
+                "q": "Tìm hình ảnh so sánh trong câu: 'Mắt chim bồ câu tròn xoe như hạt nhãn.'",
+                "options": [
+                    "Mắt chim bồ câu",
+                    "tròn xoe",
+                    "như hạt nhãn",
+                    "Mắt chim bồ câu tròn xoe như hạt nhãn"
+                ],
+                "correct": 2,
+                "explanation": "Cụm 'như hạt nhãn' là hình ảnh được dùng để so sánh với đôi mắt.",
+                "tag": "So sánh"
+            }
+        ]
+    },
+    {
+        "id": 20,
+        "title": "Đề 20: Ôn Tập Tổng Hợp Toán & Tiếng Việt",
+        "questions": [
+            {
+                "type": "input",
+                "q": "Một mảnh đất hình vuông có cạnh 16m. Tính diện tích mảnh đất đó (m2)?",
+                "correct": "256",
+                "explanation": "Diện tích hình vuông = Cạnh x Cạnh = 16 x 16 = 256 (m2).",
+                "tag": "Diện tích"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào sau đây là Tính từ?",
+                "options": [
+                    "Đánh vợt",
+                    "Chạy bộ",
+                    "Thơm ngát",
+                    "Học sinh"
+                ],
+                "correct": 2,
+                "explanation": "Tính từ là từ chỉ đặc điểm, tính chất. 'Thơm ngát' chỉ đặc điểm mùi hương.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "input",
+                "q": "Một đội công nhân thi công dự án hầm đường bộ, ngày đầu đào được 125m, ngày thứ hai đào gấp đôi ngày đầu. Hỏi cả hai ngày đào được bao nhiêu mét?",
+                "correct": "375",
+                "explanation": "Ngày thứ hai đào được: 125 x 2 = 250m. Cả hai ngày: 125 + 250 = 375m.",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu nào dưới đây có nhân hoá?",
+                "options": [
+                    "Bông hoa rất đẹp.",
+                    "Chị ong nâu đang bay đi lấy mật.",
+                    "Trời hôm nay nắng to.",
+                    "Em đang học bài."
+                ],
+                "correct": 1,
+                "explanation": "Gọi ong bằng 'chị' - từ ngữ vốn dùng gọi người.",
+                "tag": "Nhân hoá"
+            },
+            {
+                "type": "multiple",
+                "q": "Bộ phận trả lời câu hỏi 'Ở đâu?' trong câu 'Trên cành cây, chim hót líu lo.' là:",
+                "options": [
+                    "Trên cành cây",
+                    "chim",
+                    "hót líu lo",
+                    "chim hót"
+                ],
+                "correct": 0,
+                "explanation": "Cụm từ chỉ địa điểm, vị trí là 'Trên cành cây'.",
+                "tag": "Ngữ pháp"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 690, 236, 823, 747",
+                "correct": "624",
+                "explanation": "Tổng các số là 2496. Trung bình cộng là: 2496 : 4 = 624.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 10496 + 11674 = ?",
+                "correct": "22170",
+                "explanation": "Thực hiện phép cộng: 10496 + 11674 = 22170.",
+                "tag": "Phép cộng"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào đồng nghĩa với từ 'Chăm chỉ'?",
+                "options": [
+                    "Lười biếng",
+                    "Siêng năng",
+                    "Nóng nảy",
+                    "Hiền lành"
+                ],
+                "correct": 1,
+                "explanation": "'Siêng năng' có cùng nghĩa là chịu khó làm việc giống 'chăm chỉ'.",
+                "tag": "Từ đồng nghĩa"
+            },
+            {
+                "type": "input",
+                "q": "Một khu vườn hình chữ nhật (dùng để trồng hoa mộc hương) có chiều dài 23m, chiều rộng 19m. Tính diện tích khu vườn đó (m2)?",
+                "correct": "437",
+                "explanation": "Diện tích hình chữ nhật = Dài x Rộng = 23 x 19 = 437 (m2).",
+                "tag": "Diện tích"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Cậu hãy làm bài tập đi!' là loại câu gì?",
+                "options": [
+                    "Câu kể",
+                    "Câu hỏi",
+                    "Câu khiến",
+                    "Câu cảm"
+                ],
+                "correct": 2,
+                "explanation": "Câu có từ 'hãy', 'đi' dùng để yêu cầu, nhắc nhở là câu khiến.",
+                "tag": "Kiểu câu"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ đồng nghĩa với 'Đất nước' là gì?",
+                "options": [
+                    "Tổ quốc",
+                    "Gia đình",
+                    "Làng xóm",
+                    "Phố phường"
+                ],
+                "correct": 0,
+                "explanation": "'Tổ quốc' đồng nghĩa với 'Đất nước'.",
+                "tag": "Từ đồng nghĩa"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 5929 x 8 = ?",
+                "correct": "47432",
+                "explanation": "Thực hiện phép nhân: 5929 x 8 = 47432.",
+                "tag": "Phép nhân"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 403 x 60 = ?",
+                "correct": "24180",
+                "explanation": "Thực hiện phép nhân: 403 x 60 = 24180.",
+                "tag": "Phép nhân"
+            },
+            {
+                "type": "input",
+                "q": "Tìm số trung bình cộng của các số sau: 279, 659, 253",
+                "correct": "397",
+                "explanation": "Tổng các số là 1191. Trung bình cộng là: 1191 : 3 = 397.",
+                "tag": "Trung bình cộng"
+            },
+            {
+                "type": "multiple",
+                "q": "Từ nào sau đây là Danh từ?",
+                "options": [
+                    "Xanh biếc",
+                    "Chạy nhảy",
+                    "Ngôi trường",
+                    "Thân thiện"
+                ],
+                "correct": 2,
+                "explanation": "Danh từ là từ chỉ sự vật. 'Ngôi trường' chỉ sự vật.",
+                "tag": "Từ loại"
+            },
+            {
+                "type": "input",
+                "q": "Tính kết quả: 42969 + 23113 = ?",
+                "correct": "66082",
+                "explanation": "Thực hiện phép cộng: 42969 + 23113 = 66082.",
+                "tag": "Phép cộng"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Cậu hãy làm bài tập đi!' là loại câu gì?",
+                "options": [
+                    "Câu kể",
+                    "Câu hỏi",
+                    "Câu khiến",
+                    "Câu cảm"
+                ],
+                "correct": 2,
+                "explanation": "Câu có từ 'hãy', 'đi' dùng để yêu cầu, nhắc nhở là câu khiến.",
+                "tag": "Kiểu câu"
+            },
+            {
+                "type": "input",
+                "q": "Một đội công nhân thi công dự án hầm đường bộ, ngày đầu đào được 125m, ngày thứ hai đào gấp đôi ngày đầu. Hỏi cả hai ngày đào được bao nhiêu mét?",
+                "correct": "375",
+                "explanation": "Ngày thứ hai đào được: 125 x 2 = 250m. Cả hai ngày: 125 + 250 = 375m.",
+                "tag": "Toán đố"
+            },
+            {
+                "type": "multiple",
+                "q": "Dấu ngoặc kép dùng để làm gì?",
+                "options": [
+                    "Kết thúc câu",
+                    "Đánh dấu lời nói trực tiếp",
+                    "Ngăn cách các từ",
+                    "Chỉ sự liệt kê"
+                ],
+                "correct": 1,
+                "explanation": "Dấu ngoặc kép được dùng để trích dẫn lời nói trực tiếp hoặc một từ dùng với ý nghĩa đặc biệt.",
+                "tag": "Dấu câu"
+            },
+            {
+                "type": "multiple",
+                "q": "Câu 'Trẻ em như búp trên cành' sử dụng biện pháp tu từ nào?",
+                "options": [
+                    "Nhân hoá",
+                    "So sánh",
+                    "Điệp từ",
+                    "Ẩn dụ"
+                ],
+                "correct": 1,
+                "explanation": "Có từ 'như' để so sánh trẻ em với búp trên cành.",
+                "tag": "So sánh"
+            }
+        ]
+    }
+];
 
-        const App = () => {
-            const [view, setView] = useState('home'); 
-            const [currentQuiz, setCurrentQuiz] = useState(null);
-            const [answers, setAnswers] = useState({});
+    let currentQuizIndex = null;
+    let userAnswers = {};
 
-            const startQuiz = (quiz) => {
-                setCurrentQuiz(quiz);
-                setAnswers({});
-                setView('quiz');
-                window.scrollTo(0,0);
-            };
+    function renderHome() {
+        const app = document.getElementById('app');
+        let html = `
+            <div class="text-center" style="margin: 40px 0;">
+                <h1>Hệ Thống Ôn Tập 400 Câu</h1>
+                <p style="font-size: 18px; color: #64748b; font-weight: bold;">Gồm 10 đề chuyên đề và 10 đề tổng hợp Toán & Tiếng Việt</p>
+            </div>
+            
+            <h2 style="margin-top: 30px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">📚 10 Đề Chuyên Đề</h2>
+            <div class="grid">
+        `;
+        
+        quizData.slice(0, 10).forEach((quiz, index) => {
+            html += `
+                <div class="card quiz-item" onclick="startQuiz(${index})">
+                    <div class="quiz-icon">${index + 1}</div>
+                    <div>
+                        <h3>${quiz.title}</h3>
+                        <p style="color: #64748b; margin:0; font-weight: 600;">20 câu hỏi</p>
+                    </div>
+                </div>
+            `;
+        });
+        
+        html += `</div>
+            <h2 style="margin-top: 40px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">🌟 10 Đề Tổng Hợp</h2>
+            <div class="grid">
+        `;
 
-            const submitQuiz = () => {
-                setView('result');
-                window.scrollTo(0,0);
-            };
+        quizData.slice(10, 20).forEach((quiz, index) => {
+            const actualIndex = index + 10;
+            html += `
+                <div class="card quiz-item" onclick="startQuiz(${actualIndex})">
+                    <div class="quiz-icon mixed">${actualIndex + 1}</div>
+                    <div>
+                        <h3>${quiz.title}</h3>
+                        <p style="color: #64748b; margin:0; font-weight: 600;">20 câu hỏi hỗn hợp</p>
+                    </div>
+                </div>
+            `;
+        });
 
-            const getScore = () => {
-                let score = 0;
-                currentQuiz.questions.forEach((q, i) => {
-                    if (q.type === 'multiple' && answers[i] === q.correct) score++;
-                    if (q.type === 'input' && answers[i]?.toString().trim() === q.correct) score++;
+        html += `</div>`;
+        app.innerHTML = html;
+        window.scrollTo(0, 0);
+    }
+
+    function startQuiz(index) {
+        currentQuizIndex = index;
+        userAnswers = {};
+        renderQuiz();
+    }
+
+    function selectOption(qIndex, optIndex) {
+        userAnswers[qIndex] = optIndex;
+        renderQuiz();
+    }
+
+    function handleInput(qIndex, value) {
+        userAnswers[qIndex] = value;
+    }
+
+    function renderQuiz() {
+        const app = document.getElementById('app');
+        const quiz = quizData[currentQuizIndex];
+        
+        let html = `
+            <button class="btn-back" onclick="renderHome()">&#8592; Quay lại trang chủ</button>
+            <div class="card" style="border-left: 8px solid #3b82f6;">
+                <h2>${quiz.title}</h2>
+                <p style="color: #64748b; font-weight: 600;">Hoàn thành 20 câu hỏi bên dưới nhé!</p>
+            </div>
+        `;
+        
+        quiz.questions.forEach((q, idx) => {
+            html += `
+                <div class="card">
+                    <div class="question-header">
+                        <div class="question-number">Câu ${idx + 1}</div>
+                        <p class="question-text">${q.q}</p>
+                    </div>
+            `;
+            
+            if (q.type === 'multiple') {
+                html += `<div class="options-grid">`;
+                q.options.forEach((opt, optIdx) => {
+                    const isSelected = userAnswers[idx] === optIdx;
+                    html += `
+                        <div class="option ${isSelected ? 'selected' : ''}" onclick="selectOption(${idx}, ${optIdx})">
+                            <div class="option-circle"></div>
+                            ${opt}
+                        </div>
+                    `;
                 });
-                return score;
-            };
-
-            const getFeedback = (score, total) => {
-                const ratio = score / total;
-                if (ratio === 1) return {
-                    title: "Xuất sắc! Điểm 10 tuyệt đối! 🏆",
-                    text: "Con làm bài quá tuyệt vời! Điểm mạnh của con là đọc kĩ đề, tính toán rất cẩn thận và nắm chắc ngữ pháp. Hãy tiếp tục phát huy ở những đề tiếp theo nhé, cô rất tự hào về con!"
-                };
-                if (ratio >= 0.5) return {
-                    title: "Khá tốt! Con đã rất nỗ lực! ⭐",
-                    text: "Chúc mừng con đã hoàn thành bài! Con đã hiểu bài, tuy nhiên vẫn còn một chút nhầm lẫn nhỏ. Con hãy xem kĩ phần cô giảng lại bên dưới để rút kinh nghiệm nhé. Cố lên, lần sau chắc chắn con sẽ đạt điểm tối đa!"
-                };
-                return {
-                    title: "Cần cố gắng thêm một chút nhé! 💪",
-                    text: "Không sao đâu, quan trọng là con đã dám thử sức! Có thể con hơi vội vàng hoặc quên một vài công thức nhỏ. Hãy đọc kĩ phần 'Cô giảng lại' để hiểu cách làm, sau đó tự làm lại một lần nữa là con sẽ giỏi ngay thôi. Cô luôn tin tưởng con!"
-                };
-            };
-
-            if (view === 'home') {
-                return (
-                    <div className="max-w-5xl mx-auto p-4 md:p-8">
-                        <div className="text-center mb-12 mt-6">
-                            <h1 className="text-4xl md:text-5xl font-extrabold text-blue-600 mb-4 tracking-tight">Ôn Tập Cùng Cô Giáo 👩‍🏫</h1>
-                            <p className="text-lg text-gray-600">Phần mềm giúp các chiến binh nhỏ rèn luyện Toán và Tiếng Việt siêu tốc!</p>
-                        </div>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                            {quizData.map(quiz => (
-                                <div key={quiz.id} onClick={() => startQuiz(quiz)} className="glass-card p-6 cursor-pointer hover:-translate-y-1 transition-all duration-300">
-                                    <div className="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-xl mb-4">
-                                        <i className="fas fa-book-open"></i>
-                                    </div>
-                                    <h3 className="text-xl font-bold mb-2">{quiz.title}</h3>
-                                    <p className="text-sm text-gray-500 font-semibold mb-4">{quiz.questions.length} câu hỏi tương tác</p>
-                                    <button className="text-blue-600 font-bold flex items-center hover:text-blue-800">
-                                        Bắt đầu làm bài <i className="fas fa-arrow-right ml-2"></i>
-                                    </button>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                );
+                html += `</div>`;
+            } else {
+                const val = userAnswers[idx] !== undefined ? userAnswers[idx] : '';
+                html += `
+                    <input type="text" class="input-box" placeholder="Nhập đáp án..." 
+                           value="${val}" oninput="handleInput(${idx}, this.value)">
+                `;
             }
+            
+            html += `</div>`;
+        });
+        
+        html += `
+            <button class="btn btn-primary" style="margin-bottom: 50px;" onclick="submitQuiz()">Nộp Bài & Xem Điểm</button>
+        `;
+        
+        app.innerHTML = html;
+        window.scrollTo(0, 0);
+    }
 
-            if (view === 'quiz') {
-                return (
-                    <div className="max-w-3xl mx-auto p-4 md:p-8">
-                        <button onClick={() => setView('home')} className="mb-6 font-bold text-gray-500 hover:text-blue-600 flex items-center">
-                            <i className="fas fa-chevron-left mr-2"></i> Quay lại Danh sách
-                        </button>
-                        <h2 className="text-3xl font-extrabold text-blue-600 mb-8">{currentQuiz.title}</h2>
-                        
-                        <div className="space-y-8 mb-10">
-                            {currentQuiz.questions.map((q, idx) => (
-                                <div key={idx} className="glass-card p-6 md:p-8">
-                                    <div className="flex items-start mb-6">
-                                        <span className="bg-blue-600 text-white font-bold px-4 py-1 rounded-full mr-4 shrink-0">Câu {idx + 1}</span>
-                                        <p className="text-xl font-semibold leading-relaxed">{q.q}</p>
-                                    </div>
+    function submitQuiz() {
+        const app = document.getElementById('app');
+        const quiz = quizData[currentQuizIndex];
+        let score = 0;
+        
+        quiz.questions.forEach((q, idx) => {
+            const ans = userAnswers[idx];
+            if (q.type === 'multiple' && ans === q.correct) score++;
+            if (q.type === 'input' && ans !== undefined && ans.toString().trim().toLowerCase() === q.correct.toLowerCase()) score++;
+        });
 
-                                    {q.type === 'multiple' ? (
-                                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                            {q.options.map((opt, optIdx) => (
-                                                <div 
-                                                    key={optIdx}
-                                                    onClick={() => setAnswers({...answers, [idx]: optIdx})}
-                                                    className={`option-card p-4 text-center font-semibold text-lg ${answers[idx] === optIdx ? 'selected' : ''}`}
-                                                >
-                                                    {opt}
-                                                </div>
-                                            ))}
-                                        </div>
-                                    ) : (
-                                        <div className="mt-4">
-                                            <input 
-                                                type="text"
-                                                value={answers[idx] || ''}
-                                                onChange={(e) => setAnswers({...answers, [idx]: e.target.value})}
-                                                placeholder="Nhập đáp án của con vào đây..."
-                                                className="w-full p-4 border-2 border-gray-300 rounded-xl font-bold text-lg focus:border-blue-500 focus:ring-4 focus:ring-blue-100 outline-none transition-all"
-                                            />
-                                        </div>
-                                    )}
-                                </div>
-                            ))}
-                        </div>
+        const total = quiz.questions.length;
+        const percent = score / total;
+        
+        let evalTitle = "";
+        let evalMsg = "";
+        let advice = "";
 
-                        <button 
-                            onClick={submitQuiz}
-                            className="w-full btn-primary font-bold text-xl py-4 rounded-2xl flex items-center justify-center mb-10"
-                        >
-                            <i className="fas fa-check-circle mr-2"></i> Nộp Bài Ngay
-                        </button>
-                    </div>
-                );
+        if (percent === 1) {
+            evalTitle = "Xuất sắc! Điểm tuyệt đối! 🏆";
+            evalMsg = "Con đã nắm vững hoàn toàn kiến thức. Cực kỳ đáng khen ngợi!";
+            advice = "Hãy giữ vững tinh thần học tập tuyệt vời này nhé!";
+        } else if (percent >= 0.7) {
+            evalTitle = "Khá tốt! Con làm rất tốt! ⭐";
+            evalMsg = "Con đã hiểu bài và làm đúng phần lớn câu hỏi. Đôi chỗ có thể do vội quá nên nhầm chút xíu thôi.";
+            advice = "Con hãy xem lại các câu sai ở dưới để rút kinh nghiệm nhé, lần sau chắc chắn 100%!";
+        } else {
+            evalTitle = "Cố gắng lên nhé! 💪";
+            evalMsg = "Cô thấy con đã nỗ lực hoàn thành bài. Có một số dạng toán/ngữ pháp con cần ôn lại kỹ hơn.";
+            advice = "Đừng nản chí! Hãy đọc phần 'Cô giảng lại' phía dưới thật kỹ, rồi tự giải lại một lần nữa con nhé.";
+        }
+
+        let html = `
+            <div class="card result-header">
+                <p style="color: #64748b; font-weight: 800; letter-spacing: 2px;">KẾT QUẢ CỦA CON</p>
+                <div class="score">${score} <span style="font-size: 30px; color: #94a3b8;">/ ${total}</span></div>
+                <h2 style="color: #ea580c;">${evalTitle}</h2>
+                <div style="background: #eff6ff; border-left: 5px solid #3b82f6; padding: 20px; border-radius: 8px; text-align: left; margin-bottom: 30px;">
+                    <p style="font-weight: bold; color: #1e40af;">Nhận xét:</p>
+                    <p>${evalMsg}</p>
+                    <p style="font-weight: bold; color: #1e40af; margin-top: 15px;">Lời khuyên:</p>
+                    <p style="font-style: italic;">"${advice}"</p>
+                </div>
+            </div>
+            
+            <h2 style="margin-top: 40px; color: #0f172a;">Chi Tiết Bài Làm & Hướng Dẫn</h2>
+        `;
+
+        quiz.questions.forEach((q, idx) => {
+            const ans = userAnswers[idx];
+            const isCorrect = (q.type === 'multiple' && ans === q.correct) || 
+                              (q.type === 'input' && ans !== undefined && ans.toString().trim().toLowerCase() === q.correct.toLowerCase());
+            
+            let statusBadge = isCorrect ? `<span class="status-badge correct-status">✓ Đúng</span>` : `<span class="status-badge wrong-status">✕ Sai</span>`;
+            
+            let userAnsText = "(Bỏ trống)";
+            if (ans !== undefined && ans !== "") {
+                userAnsText = q.type === 'multiple' ? q.options[ans] : ans;
             }
+            let correctAnsText = q.type === 'multiple' ? q.options[q.correct] : q.correct;
 
-            if (view === 'result') {
-                const score = getScore();
-                const total = currentQuiz.questions.length;
-                const feedback = getFeedback(score, total);
-
-                return (
-                    <div className="max-w-4xl mx-auto p-4 md:p-8">
-                        <div className="glass-card p-8 mb-10 text-center border-t-8 border-yellow-400">
-                            <h2 className="text-5xl font-extrabold mb-4">{score} / {total}</h2>
-                            <h3 className="text-2xl font-bold text-blue-600 mb-4">{feedback.title}</h3>
-                            <div className="bg-blue-50 rounded-xl p-6 text-left border-l-4 border-blue-500">
-                                <p className="text-gray-700 text-lg leading-relaxed"><i className="fas fa-quote-left text-blue-300 mr-2"></i> {feedback.text}</p>
-                            </div>
-                        </div>
-
-                        <h3 className="text-2xl font-extrabold mb-6 flex items-center">
-                            <i className="fas fa-search-plus text-blue-600 mr-3"></i> Sửa bài & Giảng giải chi tiết
-                        </h3>
-                        
-                        <div className="space-y-6 mb-12">
-                            {currentQuiz.questions.map((q, idx) => {
-                                const isCorrect = (q.type === 'multiple' && answers[idx] === q.correct) || (q.type === 'input' && answers[idx]?.toString().trim() === q.correct);
-                                
-                                return (
-                                    <div key={idx} className={`glass-card p-6 border-l-8 ${isCorrect ? 'border-green-500' : 'border-red-500'}`}>
-                                        <div className="flex items-center mb-3">
-                                            {isCorrect ? 
-                                                <span className="text-green-600 font-bold bg-green-100 px-3 py-1 rounded-full text-sm"><i className="fas fa-check mr-1"></i> Chính xác</span> : 
-                                                <span className="text-red-600 font-bold bg-red-100 px-3 py-1 rounded-full text-sm"><i className="fas fa-times mr-1"></i> Chưa chính xác</span>
-                                            }
-                                        </div>
-                                        <p className="font-semibold text-lg mb-4">{idx + 1}. {q.q}</p>
-                                        
-                                        {!isCorrect && (
-                                            <div className="bg-orange-50 p-5 rounded-xl border border-orange-100 relative overflow-hidden">
-                                                <div className="flex items-center text-orange-600 font-bold mb-2 text-lg">
-                                                    <i className="fas fa-lightbulb mr-2"></i> Cô giảng lại cho con nhé:
-                                                </div>
-                                                <p className="text-gray-700 leading-relaxed z-10 relative">{q.explanation}</p>
-                                                <i className="fas fa-chalkboard-teacher absolute -bottom-4 -right-2 text-6xl text-orange-100 z-0 opacity-50"></i>
-                                            </div>
-                                        )}
-                                        
-                                        {isCorrect && (
-                                            <div className="mt-3 flex items-center text-green-600 text-sm font-bold">
-                                                <i className="fas fa-star mr-2"></i> Kiến thức: {q.tag}
-                                            </div>
-                                        )}
-                                    </div>
-                                );
-                            })}
-                        </div>
-
-                        <button 
-                            onClick={() => setView('home')}
-                            className="w-full bg-slate-800 text-white font-bold text-xl py-4 rounded-2xl flex items-center justify-center hover:bg-slate-700 transition"
-                        >
-                            <i className="fas fa-undo mr-2"></i> Trở về Danh sách bài ôn tập
-                        </button>
+            html += `
+                <div class="card" style="border-left: 8px solid ${isCorrect ? '#22c55e' : '#ef4444'};">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
+                        <div style="font-size: 18px; font-weight: 700;">Câu ${idx + 1}: ${q.q}</div>
+                        ${statusBadge}
                     </div>
-                );
-            }
-        };
+                    
+                    <div style="padding-left: 15px; border-left: 2px solid #e2e8f0; margin-bottom: 15px;">
+                        <p style="color: #64748b; margin-bottom: 5px;">Đáp án của con: <span style="color: #0f172a; font-weight: bold;">${userAnsText}</span></p>
+                        ${!isCorrect ? `<p style="color: #64748b; margin-bottom: 0;">Đáp án đúng: <span style="color: #16a34a; font-weight: bold;">${correctAnsText}</span></p>` : ''}
+                    </div>
+            `;
 
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(<App />);
-    </script>
+            if (!isCorrect) {
+                html += `
+                    <div class="explain-box">
+                        <div class="explain-title">👩‍🏫 Cô giảng lại:</div>
+                        <p style="color: #475569; font-weight: 600; margin: 0;">${q.explanation}</p>
+                    </div>
+                `;
+            }
+            
+            html += `
+                <div style="display: inline-block; padding: 4px 10px; background: #e0f2fe; color: #0284c7; border-radius: 20px; font-size: 12px; font-weight: bold; margin-top: 15px;">
+                    Chủ đề: ${q.tag}
+                </div>
+                </div>
+            `;
+        });
+
+        html += `
+            <button class="btn btn-primary" style="margin-bottom: 50px; background: #334155;" onclick="renderHome()">Trở Về Chọn Đề</button>
+        `;
+
+        app.innerHTML = html;
+        window.scrollTo(0, 0);
+    }
+
+    window.onload = renderHome;
+</script>
 </body>
 </html>
